@@ -299,11 +299,6 @@ textarea {
   animation: marqueeScroll 30s linear infinite !important;
 }
 
-.marquee-group:hover .animate-marquee,
-.marquee-group:focus-within .animate-marquee {
-  animation-play-state: paused !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

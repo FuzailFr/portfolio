@@ -27,7 +27,7 @@ export default function TechMarquee() {
       <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-(--bg) to-transparent z-10" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 bg-gradient-to-l from-(--bg) to-transparent z-10" />
 
-      <div className="marquee-group flex w-max items-center">
+      <div className="flex w-max items-center">
         {/* Track 1: Konten utama */}
         <div className="flex shrink-0 animate-marquee items-center gap-8 pr-8">
           {MARQUEE_TECH.map((item) => (
