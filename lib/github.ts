@@ -1,3 +1,4 @@
+import type { FeaturedProject } from "@/data/featured-projects";
 import type { GithubRepository } from "@/types/github";
 
 const GITHUB_USERNAME = "FuzailFr";
@@ -23,11 +24,11 @@ export interface LanguageStat {
 const FALLBACK_PROFILE: GithubProfile = {
   username: GITHUB_USERNAME,
   avatarUrl: `https://avatars.githubusercontent.com/u/191227431?v=4`,
-  publicRepos: 6,
-  followers: 2,
+  publicRepos: 9,
+  followers: 3,
   following: 2,
   bio: "Building scalable software. Learning every day.",
-  updatedAt: "2026-09-19T20:51:03Z",
+  updatedAt: "2026-11-30T21:28:24Z",
 };
 
 // Known repositories to prioritize if present in the live API response.
@@ -43,44 +44,44 @@ const FALLBACK_REPOSITORIES: GithubRepository[] = [
   {
     id: 1465579860,
     name: "antigravity-essentials",
-    description: "Universal developer rules and skill bundle for Antigravity, Cursor, Claude Code, Windsurf, Copilot, ChatGPT, Claude.ai, and Gemini.",
+    description: "Token-efficient AI skills for Antigravity, Claude, Cursor & ChatGPT — anti-slop, YAGNI & security.",
     html_url: `https://github.com/${GITHUB_USERNAME}/antigravity-essentials`,
     homepage: null,
-    language: "Python",
+    language: "JavaScript",
     topics: ["ai", "prompt-engineering", "developer-tools"],
-    stargazers_count: 0,
-    updated_at: "2026-11-20T16:13:55Z",
+    stargazers_count: 1,
+    updated_at: "2026-11-30T21:28:24Z",
   },
   {
     id: -1,
     name: "Rouve-Co.",
-    description: "Project by Fuzail Fazle Rabbi.",
+    description: "Website etalase dan katalog produk busana modern dengan tata letak responsif, performa ringan, dan antarmuka minimalis.",
     html_url: `https://github.com/${GITHUB_USERNAME}/Rouve-Co.`,
     homepage: "https://rouve-co.vercel.app",
     language: "CSS",
-    topics: [],
+    topics: ["nextjs", "typescript", "ui"],
     stargazers_count: 0,
     updated_at: "2026-09-19T20:51:03Z",
   },
   {
     id: -2,
     name: "ZailTrack",
-    description: "Project by Fuzail Fazle Rabbi.",
+    description: "Aplikasi pelacakan aktivitas dan manajemen tugas harian berbasis web dengan arsitektur komponen React/Next.js.",
     html_url: `https://github.com/${GITHUB_USERNAME}/ZailTrack`,
     homepage: "https://zail-track.vercel.app",
     language: "TypeScript",
-    topics: [],
+    topics: ["nextjs", "typescript", "tailwindcss"],
     stargazers_count: 0,
     updated_at: "2026-11-05T20:07:05Z",
   },
   {
     id: -3,
     name: "Smart-Waste-Management",
-    description: "Project by Fuzail Fazle Rabbi.",
+    description: "Purwarupa sistem pemilahan sampah cerdas yang menggabungkan antarmuka interaktif dengan konsep klasifikasi limbah dan sensor kapasitas.",
     html_url: `https://github.com/${GITHUB_USERNAME}/Smart-Waste-Management`,
     homepage: "https://fuzailfr.github.io/Smart-Waste-Management/",
-    language: "Python",
-    topics: [],
+    language: "HTML",
+    topics: ["machine-learning", "iot", "python"],
     stargazers_count: 0,
     updated_at: "2026-07-10T12:00:00Z",
   },
@@ -184,7 +185,7 @@ export async function getGithubRepositories(): Promise<GithubRepository[]> {
       {
         signal: controller.signal,
         headers: getGithubHeaders(),
-        next: { revalidate: 3600 },
+        next: { revalidate: 900 },
       }
     );
 
@@ -226,7 +227,7 @@ export async function getGithubProfile(): Promise<GithubProfile> {
       {
         signal: controller.signal,
         headers: getGithubHeaders(),
-        next: { revalidate: 3600 },
+        next: { revalidate: 900 },
       }
     );
 
@@ -241,12 +242,12 @@ export async function getGithubProfile(): Promise<GithubProfile> {
       return FALLBACK_PROFILE;
     }
 
+    const sanitizedAvatar =
+      typeof data.avatar_url === "string" ? sanitizeWebUrl(data.avatar_url) : null;
+
     return {
       username: typeof data.login === "string" ? data.login : GITHUB_USERNAME,
-      avatarUrl:
-        typeof data.avatar_url === "string"
-          ? data.avatar_url
-          : FALLBACK_PROFILE.avatarUrl,
+      avatarUrl: sanitizedAvatar ?? FALLBACK_PROFILE.avatarUrl,
       publicRepos:
         typeof data.public_repos === "number"
           ? data.public_repos
@@ -313,4 +314,30 @@ export function formatRelativeTime(dateString: string): string {
   if (diffInMonths < 12) return `${diffInMonths} bulan lalu`;
   const diffInYears = Math.floor(diffInDays / 365);
   return `${diffInYears} tahun lalu`;
+}
+
+/**
+ * Menggabungkan daftar proyek unggulan dengan metadata live dari GitHub API
+ * (demo URL terverifikasi, jumlah star, dan waktu pembaruan terakhir).
+ */
+export function enrichFeaturedProjects(
+  featured: FeaturedProject[],
+  repos: GithubRepository[]
+): FeaturedProject[] {
+  return featured.map((proj) => {
+    const liveRepo = repos.find(
+      (r) => r.name.toLowerCase() === proj.repoName.toLowerCase()
+    );
+    const hasExternalDemo =
+      liveRepo?.homepage &&
+      liveRepo.homepage.trim() !== "" &&
+      !liveRepo.homepage.toLowerCase().includes("github.com/fuzailfr/");
+
+    return {
+      ...proj,
+      demoUrl: (hasExternalDemo ? liveRepo.homepage : proj.demoUrl) ?? undefined,
+      stars: liveRepo?.stargazers_count ?? proj.stars,
+      updatedAt: liveRepo?.updated_at ?? proj.updatedAt,
+    };
+  });
 }

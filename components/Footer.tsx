@@ -18,7 +18,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 export default function Footer() {
   return (
     <footer className="border-t border-(--border-subtle) mt-auto">
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 sm:px-8 py-8 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:px-8 pt-7 pb-20 md:py-8 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-(--text-muted)">
           © {CURRENT_YEAR} Fuzail Fazle Rabbi
         </p>
@@ -29,9 +29,9 @@ export default function Footer() {
               key={label}
               href={href}
               target="_blank"
-              rel="noopener noreferrer"
+              rel={href === GITHUB_URL ? "noopener noreferrer me" : "noopener noreferrer"}
               aria-label={label}
-              className="text-(--text-muted) transition-colors hover:text-(--text-primary)"
+              className="text-(--text-muted) transition-colors hover:text-(--text-primary) p-2 -m-2 inline-flex items-center justify-center rounded-lg active:scale-95"
             >
               <Icon size={16} aria-hidden="true" />
             </a>

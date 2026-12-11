@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import ProjectsFilter from "@/components/ProjectsFilter";
 import { FEATURED_PROJECTS } from "@/data/featured-projects";
-import { getGithubRepositories, computeLanguageStats } from "@/lib/github";
+import {
+  getGithubRepositories,
+  computeLanguageStats,
+  enrichFeaturedProjects,
+} from "@/lib/github";
 
 export const metadata: Metadata = {
   title: "Proyek & Portofolio",
@@ -9,7 +13,7 @@ export const metadata: Metadata = {
     "Koleksi proyek perangkat lunak, sistem backend, dan repositori open-source oleh Fuzail Fazle Rabbi.",
 };
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 export default async function ProjectsPage() {
   const allRepos = await getGithubRepositories();
@@ -24,25 +28,11 @@ export default async function ProjectsPage() {
 
   const languageStats = computeLanguageStats(allRepos);
   const topLanguage = languageStats[0]?.language ?? "TypeScript";
-
-  const enrichedFeatured = FEATURED_PROJECTS.map((proj) => {
-    const liveRepo = allRepos.find(
-      (r) => r.name.toLowerCase() === proj.repoName.toLowerCase()
-    );
-    const hasExternalDemo =
-      liveRepo?.homepage &&
-      liveRepo.homepage.trim() !== "" &&
-      !liveRepo.homepage.toLowerCase().includes("github.com/fuzailfr/");
-
-    return {
-      ...proj,
-      demoUrl: (hasExternalDemo ? liveRepo.homepage : proj.demoUrl) ?? undefined,
-    };
-  });
+  const enrichedFeatured = enrichFeaturedProjects(FEATURED_PROJECTS, allRepos);
 
   return (
-    <div className="py-16">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8">
+    <div className="py-8 sm:py-16 md:pt-28 md:pb-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Header dengan Ringkasan Statistik Nyata */}
         <div className="border-b border-(--border-subtle) pb-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

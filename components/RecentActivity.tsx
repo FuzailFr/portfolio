@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GitCommit, ArrowRight } from "lucide-react";
+import { GitCommit, ArrowRight, ArrowUpRight } from "lucide-react";
 import TechIcon from "@/components/TechIcon";
 import { formatRelativeTime } from "@/lib/github";
 import type { GithubRepository } from "@/types/github";
@@ -14,8 +14,8 @@ export default function RecentActivity({ repos }: RecentActivityProps) {
   if (recentRepos.length === 0) return null;
 
   return (
-    <section className="border-b border-(--border-subtle) py-14">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8">
+    <section className="border-b border-(--border-subtle) py-10 sm:py-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
           <div>
             <h2 className="text-xl font-bold tracking-tight text-(--text-primary)">
@@ -27,25 +27,30 @@ export default function RecentActivity({ repos }: RecentActivityProps) {
           </div>
           <Link
             href="/projects"
-            className="mt-3 inline-flex items-center gap-1.5 text-xs font-mono text-(--accent) hover:underline sm:mt-0"
+            className="group mt-3 inline-flex items-center gap-1.5 text-xs font-mono text-(--accent) hover:underline sm:mt-0"
           >
-            Lihat semua
-            <ArrowRight size={13} aria-hidden="true" />
+            <span>Lihat semua</span>
+            <ArrowRight
+              size={13}
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            />
           </Link>
         </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {recentRepos.map((repo) => (
+          {recentRepos.map((repo, idx) => (
             <a
               key={repo.id}
               href={repo.html_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-lg border border-(--border) bg-(--surface) p-5 transition-colors hover:border-(--accent)"
+              style={{ "--stagger-index": idx } as React.CSSProperties}
+              className="animate-stagger-item group flex min-w-0 flex-col justify-between rounded-xl border border-(--border) bg-(--surface) p-5 transition-colors duration-200 hover:border-(--accent) hover:bg-(--bg-secondary)/60 focus-visible:border-(--accent) active:scale-[0.99]"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+              <div className="min-w-0">
+                <div className="flex items-center justify-between gap-2 min-w-0">
+                  <div className="flex items-center gap-2 min-w-0">
                     <GitCommit size={15} className="text-(--accent) shrink-0" aria-hidden="true" />
                     <h3 className="font-semibold text-sm text-(--text-primary) group-hover:text-(--accent) transition-colors truncate">
                       {repo.name}
@@ -67,8 +72,13 @@ export default function RecentActivity({ repos }: RecentActivityProps) {
                 ) : (
                   <span>Plain Code</span>
                 )}
-                <span className="text-xs group-hover:text-(--text-primary) transition-colors">
-                  Buka Repo
+                <span className="inline-flex items-center gap-1 text-xs group-hover:text-(--accent) transition-colors">
+                  <span>Buka Repo</span>
+                  <ArrowUpRight
+                    size={12}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
                 </span>
               </div>
             </a>

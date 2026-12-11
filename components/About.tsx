@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import TechIcon from "@/components/TechIcon";
+import { ArrowRight, Download } from "lucide-react";
+import AboutTechGroups, { type TechGroup } from "@/components/AboutTechGroups";
 import { getGithubProfile } from "@/lib/github";
 
-const TECH_GROUPS = [
+const TECH_GROUPS: TechGroup[] = [
   {
     label: "Frontend & Web Platform",
     description: "Membangun antarmuka modern yang cepat, ramah aksesibilitas, dan responsif.",
@@ -25,10 +26,10 @@ export default async function About() {
   const profile = await getGithubProfile();
 
   return (
-    <section id="about" className="py-12">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8">
+    <section id="about" className="py-6 sm:py-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Header Seksi Profil */}
-        <div className="border-b border-(--border-subtle) pb-8">
+        <div className="border-b border-(--border-subtle) pb-6 sm:pb-8">
           <span className="text-xs font-mono uppercase tracking-wider text-(--accent)">
             Biografi & Filosofi
           </span>
@@ -37,37 +38,37 @@ export default async function About() {
           </h1>
         </div>
 
-        <div className="mt-12 grid gap-12 md:grid-cols-[1fr_1.8fr] md:gap-16 items-start">
+        <div className="mt-8 sm:mt-12 grid gap-8 sm:gap-12 md:grid-cols-[1fr_1.8fr] md:gap-16 items-start">
           {/* Sisi Kiri: Foto Profil GitHub / Lokal + Quick Cards */}
-          <div className="flex flex-col gap-6 items-center md:items-start w-full">
-            <div className="relative aspect-square w-full max-w-[320px] overflow-hidden rounded-2xl border-2 border-(--border) bg-(--surface) shadow-lg">
+          <div className="flex flex-col gap-5 sm:gap-6 items-center md:items-start w-full">
+            <div className="relative aspect-square w-full max-w-[200px] sm:max-w-[260px] md:max-w-[320px] overflow-hidden rounded-2xl border-2 border-(--border) bg-(--surface) shadow-lg">
               <Image
                 src={profile.avatarUrl}
                 alt="Foto profil Fuzail Fazle Rabbi"
                 fill
                 className="object-cover"
-                sizes="(max-width: 768px) 320px, 320px"
+                sizes="(max-width: 768px) 260px, 320px"
                 priority
               />
             </div>
 
             {/* Kotak Ringkasan Singkat Mahasiswa */}
-            <div className="w-full max-w-[320px] rounded-lg border border-(--border) bg-(--surface) p-5 text-xs font-mono space-y-2 text-(--text-secondary)">
-              <div className="flex justify-between">
-                <span className="text-(--text-muted)">Status:</span>
-                <span className="font-semibold text-(--text-primary)">Mahasiswa Aktif (Semester 7)</span>
+            <div className="w-full max-w-sm md:max-w-[320px] rounded-xl border border-(--border) bg-(--surface) p-4 sm:p-5 text-xs font-mono space-y-2.5 text-(--text-secondary)">
+              <div className="flex justify-between gap-2">
+                <span className="text-(--text-muted) shrink-0">Status:</span>
+                <span className="font-semibold text-(--text-primary) text-right">Mahasiswa Aktif (Semester 7)</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-(--text-muted)">Kampus:</span>
-                <span className="font-semibold text-(--text-primary)">Universitas Esa Unggul</span>
+              <div className="flex justify-between gap-2">
+                <span className="text-(--text-muted) shrink-0">Kampus:</span>
+                <span className="font-semibold text-(--text-primary) text-right">Universitas Esa Unggul</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-(--text-muted)">Lokasi:</span>
-                <span className="font-semibold text-(--text-primary)">Bekasi, ID</span>
+              <div className="flex justify-between gap-2">
+                <span className="text-(--text-muted) shrink-0">Lokasi:</span>
+                <span className="font-semibold text-(--text-primary) text-right">Bekasi, ID</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-(--text-muted)">Magang:</span>
-                <span className="font-semibold text-(--accent)">VINIX7 (AI Division)</span>
+              <div className="flex justify-between gap-2">
+                <span className="text-(--text-muted) shrink-0">Magang:</span>
+                <span className="font-semibold text-(--accent) text-right">VINIX7 (AI Division)</span>
               </div>
             </div>
           </div>
@@ -91,55 +92,37 @@ export default async function About() {
                 Perjalanan saya dalam rekayasa perangkat lunak berakar dari ketertarikan terhadap cara sistem bekerja di balik layar — mulai dari logika basis data, arsitektur backend yang tahan uji, hingga bagaimana model kecerdasan buatan dapat diterapkan untuk menyelesaikan persoalan nyata secara otomatis dan terukur.
               </p>
               <p>
-                Saya memegang prinsip bahwa kode yang baik bukan hanya tentang bekerja saat ini, melainkan harus mudah dipelihara (*maintainable*), aman dari kerentanan umum, dan dibangun di atas fondasi kontrak tipe yang jelas.
+                Saya memegang prinsip bahwa kode yang baik bukan hanya tentang bekerja saat ini, melainkan harus mudah dipelihara (<em>maintainable</em>), aman dari kerentanan umum, dan dibangun di atas fondasi kontrak tipe yang jelas.
               </p>
             </div>
 
             {/* Tech Stack Terkelompok dengan Ikon & Deskripsi */}
-            <div className="mt-12 space-y-8">
-              <h2 className="text-xl font-bold tracking-tight text-(--text-primary)">
-                Keahlian & Ekosistem Teknologi
-              </h2>
-
-              {TECH_GROUPS.map((group) => (
-                <div
-                  key={group.label}
-                  className="rounded-lg border border-(--border) bg-(--surface) p-6 transition-colors"
-                >
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-(--text-primary)">
-                    {group.label}
-                  </h3>
-                  <p className="mt-1 text-xs text-(--text-muted)">
-                    {group.description}
-                  </p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {group.items.map((tech) => (
-                      <li
-                        key={tech}
-                        className="rounded border border-(--border) bg-(--bg) px-3 py-1.5 text-xs font-mono text-(--text-secondary) transition-colors hover:border-(--text-primary)"
-                      >
-                        <TechIcon name={tech} size={16} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <AboutTechGroups groups={TECH_GROUPS} />
 
             {/* Quick Action Button */}
-            <div className="mt-10 flex gap-4">
+            <div className="mt-8 sm:mt-10 grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5 sm:gap-4">
               <Link
                 href="/contact"
-                className="rounded border border-(--text-primary) bg-(--text-primary) px-5 py-2.5 text-sm font-medium text-(--bg) hover:opacity-90 transition-opacity"
+                className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--text-primary) bg-(--text-primary) px-5 py-2.5 text-sm font-medium text-(--bg) shadow-sm transition-all duration-200 hover:opacity-90 hover:shadow-md active:scale-[0.97]"
               >
-                Mulai Percakapan
+                <span>Mulai Percakapan</span>
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                />
               </Link>
               <a
                 href="/cv.pdf"
                 download
-                className="rounded border border-(--border) bg-(--surface) px-5 py-2.5 text-sm font-medium text-(--text-primary) hover:border-(--text-primary) transition-colors"
+                className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--border) bg-(--surface) px-5 py-2.5 text-sm font-medium text-(--text-primary) transition-all duration-200 hover:border-(--accent) hover:bg-(--bg-secondary) active:scale-[0.97]"
               >
-                Unduh Resume
+                <Download
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-y-0.5"
+                />
+                <span>Unduh Resume</span>
               </a>
             </div>
           </div>

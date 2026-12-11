@@ -1,3 +1,9 @@
+"use client";
+
+import { useState } from "react";
+import ScrollReveal from "@/components/ScrollReveal";
+import TechIcon from "@/components/TechIcon";
+
 interface TimelineItem {
   period: string;
   role: string;
@@ -39,22 +45,35 @@ const EDUCATION: TimelineItem[] = [
 ];
 
 export default function Experience() {
+  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+
   return (
-    <section id="experience" className="border-t border-(--border-subtle) py-20 bg-(--bg-secondary)/30">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8">
-        <div>
-          <span className="text-xs font-mono uppercase tracking-wider text-(--accent)">
-            Jejak Langkah Profesional
-          </span>
-          <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-(--text-primary) sm:text-3xl">
-            Pengalaman Kerja & Pendidikan
-          </h2>
-          <p className="mt-2 text-sm text-(--text-secondary)">
-            Ringkasan peran profesional, magang industri, dan fondasi akademis yang saya tempuh.
-          </p>
+    <section id="experience" className="border-t border-(--border-subtle) py-10 sm:py-20 bg-(--bg-secondary)/30">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-wider text-(--accent)">
+              Jejak Langkah Profesional
+            </span>
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-(--text-primary) sm:text-3xl">
+              Pengalaman Kerja & Pendidikan
+            </h2>
+            <p className="mt-2 text-sm text-(--text-secondary)">
+              Ringkasan peran profesional, magang industri, dan fondasi akademis yang saya tempuh.
+            </p>
+          </div>
+          {selectedTag && (
+            <button
+              type="button"
+              onClick={() => setSelectedTag(null)}
+              className="w-fit text-xs font-mono text-(--accent) hover:underline"
+            >
+              Sorot: {selectedTag} · Reset
+            </button>
+          )}
         </div>
 
-        <div className="mt-12 grid gap-16 md:grid-cols-2">
+        <div className="mt-8 sm:mt-12 grid gap-10 sm:gap-16 md:grid-cols-2">
           {/* Kolom Pengalaman */}
           <div>
             <div className="flex items-center gap-2 border-b border-(--border-subtle) pb-3">
@@ -64,54 +83,71 @@ export default function Experience() {
               </h3>
             </div>
 
-            <div className="mt-8 border-l-2 border-(--border) pl-6 space-y-10">
+            <div className="mt-6 sm:mt-8 border-l-2 border-(--border) pl-5 sm:pl-6 space-y-8 sm:space-y-10">
               {EXPERIENCES.map((exp, index) => (
-                <div key={index} className="relative group">
-                  {/* Bullet Node */}
-                  <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-(--border) bg-(--bg) transition-colors group-hover:border-(--accent)" />
+                <ScrollReveal key={exp.role} delayMs={index * 90}>
+                  <div className="relative group">
+                    {/* Bullet Node */}
+                    <span className="absolute -left-[27px] sm:-left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-(--border) bg-(--bg) transition-colors group-hover:border-(--accent)" />
 
-                  <span className="rounded bg-(--surface) px-2 py-0.5 text-xs font-mono text-(--accent) border border-(--border)">
-                    {exp.period}
-                  </span>
+                    <span className="rounded bg-(--surface) px-2 py-0.5 text-xs font-mono text-(--accent) border border-(--border)">
+                      {exp.period}
+                    </span>
 
-                  <h4 className="mt-2 text-lg font-bold text-(--text-primary)">
-                    {exp.role}
-                  </h4>
+                    <h4 className="mt-2 text-lg font-bold text-(--text-primary)">
+                      {exp.role}
+                    </h4>
 
-                  <p className="mt-0.5 text-sm text-(--text-secondary)">
-                    {exp.institutionUrl ? (
-                      <a
-                        href={exp.institutionUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-semibold text-(--text-primary) underline underline-offset-4 hover:text-(--accent) transition-colors"
-                      >
-                        {exp.institution} ↗
-                      </a>
-                    ) : (
-                      <span className="font-semibold text-(--text-primary)">
-                        {exp.institution}
-                      </span>
-                    )}
-                  </p>
-
-                  <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
-                    {exp.description}
-                  </p>
-
-                  {exp.highlights && (
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {exp.highlights.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded border border-(--border) bg-(--surface) px-2 py-0.5 text-xs font-mono text-(--text-muted)"
+                    <p className="mt-0.5 text-sm text-(--text-secondary)">
+                      {exp.institutionUrl ? (
+                        <a
+                          href={exp.institutionUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-(--text-primary) underline underline-offset-4 hover:text-(--accent) transition-colors"
                         >
-                          {tag}
+                          {exp.institution} ↗
+                        </a>
+                      ) : (
+                        <span className="font-semibold text-(--text-primary)">
+                          {exp.institution}
                         </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                      )}
+                    </p>
+
+                    <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
+                      {exp.description}
+                    </p>
+
+                    {exp.highlights && (
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {exp.highlights.map((tag) => {
+                          const isSelected = selectedTag === tag;
+                          const isDimmed = selectedTag !== null && !isSelected;
+                          return (
+                            <button
+                              key={tag}
+                              type="button"
+                              onClick={() =>
+                                setSelectedTag((prev) => (prev === tag ? null : tag))
+                              }
+                              aria-pressed={isSelected}
+                              className={`group/icon rounded border px-2 py-0.5 text-xs font-mono transition-all duration-200 ${
+                                isSelected
+                                  ? "border-(--accent) bg-(--accent-muted) text-(--text-primary)"
+                                  : isDimmed
+                                    ? "border-(--border) bg-(--surface) text-(--text-muted) opacity-50"
+                                    : "border-(--border) bg-(--surface) text-(--text-muted) hover:border-(--accent) hover:bg-(--accent-muted) hover:text-(--text-primary)"
+                              }`}
+                            >
+                              <TechIcon name={tag} size={12} />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -119,46 +155,63 @@ export default function Experience() {
           {/* Kolom Pendidikan */}
           <div>
             <div className="flex items-center gap-2 border-b border-(--border-subtle) pb-3">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="h-2 w-2 rounded-full bg-(--tone-emerald)" />
               <h3 className="text-base font-bold tracking-tight text-(--text-primary)">
                 Pendidikan Akademis
               </h3>
             </div>
 
-            <div className="mt-8 border-l-2 border-(--border) pl-6 space-y-10">
+            <div className="mt-6 sm:mt-8 border-l-2 border-(--border) pl-5 sm:pl-6 space-y-8 sm:space-y-10">
               {EDUCATION.map((edu, index) => (
-                <div key={index} className="relative group">
-                  <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-(--border) bg-(--bg) transition-colors group-hover:border-emerald-500" />
+                <ScrollReveal key={edu.role} delayMs={index * 90}>
+                  <div className="relative group">
+                    <span className="absolute -left-[27px] sm:-left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-(--border) bg-(--bg) transition-colors group-hover:border-(--tone-emerald)" />
 
-                  <span className="rounded bg-(--surface) px-2 py-0.5 text-xs font-mono text-emerald-500 border border-(--border)">
-                    {edu.period}
-                  </span>
+                    <span className="rounded bg-(--surface) px-2 py-0.5 text-xs font-mono text-(--tone-emerald) border border-(--border)">
+                      {edu.period}
+                    </span>
 
-                  <h4 className="mt-2 text-lg font-bold text-(--text-primary)">
-                    {edu.role}
-                  </h4>
+                    <h4 className="mt-2 text-lg font-bold text-(--text-primary)">
+                      {edu.role}
+                    </h4>
 
-                  <p className="mt-0.5 text-sm font-semibold text-(--text-primary)">
-                    {edu.institution}
-                  </p>
+                    <p className="mt-0.5 text-sm font-semibold text-(--text-primary)">
+                      {edu.institution}
+                    </p>
 
-                  <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
-                    {edu.description}
-                  </p>
+                    <p className="mt-3 text-sm leading-relaxed text-(--text-secondary)">
+                      {edu.description}
+                    </p>
 
-                  {edu.highlights && (
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {edu.highlights.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded border border-(--border) bg-(--surface) px-2 py-0.5 text-xs font-mono text-(--text-muted)"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                    {edu.highlights && (
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {edu.highlights.map((tag) => {
+                          const isSelected = selectedTag === tag;
+                          const isDimmed = selectedTag !== null && !isSelected;
+                          return (
+                            <button
+                              key={tag}
+                              type="button"
+                              onClick={() =>
+                                setSelectedTag((prev) => (prev === tag ? null : tag))
+                              }
+                              aria-pressed={isSelected}
+                              className={`group/icon rounded border px-2 py-0.5 text-xs font-mono transition-all duration-200 ${
+                                isSelected
+                                  ? "border-(--tone-emerald) bg-(--surface) text-(--text-primary)"
+                                  : isDimmed
+                                    ? "border-(--border) bg-(--surface) text-(--text-muted) opacity-50"
+                                    : "border-(--border) bg-(--surface) text-(--text-muted) hover:border-(--tone-emerald) hover:bg-(--surface) hover:text-(--text-primary)"
+                              }`}
+                            >
+                              <TechIcon name={tag} size={12} />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>

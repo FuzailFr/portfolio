@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Hero from "@/components/Hero";
@@ -6,15 +7,23 @@ import StatsStrip from "@/components/StatsStrip";
 import LanguageDistribution from "@/components/LanguageDistribution";
 import RecentActivity from "@/components/RecentActivity";
 import FeaturedProjectCard from "@/components/FeaturedProjectCard";
+import ScrollReveal from "@/components/ScrollReveal";
 import { FEATURED_PROJECTS } from "@/data/featured-projects";
 import {
   getGithubProfile,
   getGithubRepositories,
   computeLanguageStats,
   formatRelativeTime,
+  enrichFeaturedProjects,
 } from "@/lib/github";
 
-export const revalidate = 3600;
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://fuzaildev.web.id/",
+  },
+};
+
+export const revalidate = 900;
 
 export default async function Home() {
   const [profile, repos] = await Promise.all([
@@ -23,21 +32,7 @@ export default async function Home() {
   ]);
 
   const languageStats = computeLanguageStats(repos);
-  const enrichedFeatured = FEATURED_PROJECTS.map((proj) => {
-    const liveRepo = repos.find(
-      (r) => r.name.toLowerCase() === proj.repoName.toLowerCase()
-    );
-    const hasExternalDemo =
-      liveRepo?.homepage &&
-      liveRepo.homepage.trim() !== "" &&
-      !liveRepo.homepage.toLowerCase().includes("github.com/fuzailfr/");
-
-    return {
-      ...proj,
-      demoUrl: (hasExternalDemo ? liveRepo.homepage : proj.demoUrl) ?? undefined,
-    };
-  });
-  const featuredProjects = enrichedFeatured;
+  const featuredProjects = enrichFeaturedProjects(FEATURED_PROJECTS, repos);
   const lastActiveFormatted = formatRelativeTime(profile.updatedAt);
 
   return (
@@ -49,79 +44,102 @@ export default async function Home() {
       <TechMarquee />
 
       {/* 3. Strip Statistik dari Data Nyata GitHub */}
-      <StatsStrip
-        profile={profile}
-        totalLanguages={languageStats.length}
-        lastActiveFormatted={lastActiveFormatted}
-      />
+      <ScrollReveal>
+        <StatsStrip
+          profile={profile}
+          totalLanguages={languageStats.length}
+          lastActiveFormatted={lastActiveFormatted}
+        />
+      </ScrollReveal>
 
       {/* 4. Distribusi Bahasa Visual Bar & Persentase */}
-      <LanguageDistribution stats={languageStats} />
+      <ScrollReveal delayMs={40}>
+        <LanguageDistribution stats={languageStats} />
+      </ScrollReveal>
 
       {/* 5. Aktivitas Komit / Repo Terbaru */}
-      <RecentActivity repos={repos} />
+      <ScrollReveal delayMs={60}>
+        <RecentActivity repos={repos} />
+      </ScrollReveal>
 
       {/* 6. Proyek Pilihan dengan Layout Bervariasi */}
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="text-3xl font-extrabold tracking-tight text-(--text-primary)">
-                Proyek Pilihan
-              </h2>
-              <p className="mt-2 text-base text-(--text-secondary)">
-                Karya pilihan yang dirancang dengan arsitektur tangguh dan integrasi penuh.
-              </p>
+      <section className="py-12 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <ScrollReveal>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-(--text-primary)">
+                  Proyek Pilihan
+                </h2>
+                <p className="mt-1.5 sm:mt-2 text-sm sm:text-base text-(--text-secondary)">
+                  Karya pilihan yang dirancang dengan arsitektur tangguh dan integrasi penuh.
+                </p>
+              </div>
+              <Link
+                href="/projects"
+                className="group mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-(--accent) hover:underline sm:mt-0"
+              >
+                <span>Jelajahi semua proyek</span>
+                <ArrowRight
+                  size={14}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                />
+              </Link>
             </div>
-            <Link
-              href="/projects"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-(--accent) hover:underline sm:mt-0"
-            >
-              Jelajahi semua proyek
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </div>
+          </ScrollReveal>
 
           {/* Grid Proyek Pilihan (2 Kolom Lebar, Proporsional, & Terbaca Jelas) */}
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-7 sm:mt-10 grid gap-5 sm:gap-6 md:grid-cols-2">
             {featuredProjects.map((project, idx) => (
-              <div key={project.slug}>
+              <div
+                key={project.slug}
+                style={{ "--stagger-index": idx } as React.CSSProperties}
+                className="animate-stagger-item w-full min-w-0"
+              >
                 <FeaturedProjectCard project={project} priority={idx < 2} />
               </div>
             ))}
           </div>
 
           {/* Section Ajakan Diskusi / Hubungi dengan skala visual kontras */}
-          <div className="mt-16 rounded-xl border border-(--border) bg-gradient-to-r from-(--surface) to-(--bg-secondary) p-8 md:p-12 shadow-sm">
-            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-              <div className="max-w-2xl">
-                <span className="text-xs font-mono uppercase tracking-wider text-(--accent)">
-                  Kolaborasi & Karir
-                </span>
-                <h3 className="mt-2 text-2xl font-bold tracking-tight text-(--text-primary) sm:text-3xl">
-                  Siap membangun sistem terukur bersama?
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
-                  Saya terbuka untuk peluang magang, posisi Software Engineering purna waktu, maupun eksplorasi proyek Machine Learning baru.
-                </p>
-              </div>
+          <ScrollReveal>
+            <div className="mt-10 sm:mt-16 rounded-2xl border border-(--border) bg-gradient-to-r from-(--surface) to-(--bg-secondary) p-5 sm:p-8 md:p-12 shadow-sm">
+              <div className="flex flex-col gap-5 sm:gap-6 md:flex-row md:items-center md:justify-between">
+                <div className="max-w-2xl">
+                  <span className="text-xs font-mono uppercase tracking-wider text-(--accent)">
+                    Kolaborasi &amp; Karir
+                  </span>
+                  <h3 className="mt-1.5 sm:mt-2 text-xl font-bold tracking-tight text-(--text-primary) sm:text-3xl">
+                    Siap membangun sistem terukur bersama?
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
+                    Saya terbuka untuk peluang magang, posisi Software Engineering purna waktu, maupun eksplorasi proyek Machine Learning baru.
+                  </p>
+                </div>
 
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  href="/about"
-                  className="rounded border border-(--border) bg-(--bg) px-5 py-2.5 text-sm font-medium text-(--text-primary) hover:border-(--text-primary) transition-colors"
-                >
-                  Lihat Profil Lengkap
-                </Link>
-                <Link
-                  href="/contact"
-                  className="rounded border border-(--text-primary) bg-(--text-primary) px-5 py-2.5 text-sm font-medium text-(--bg) hover:opacity-90 transition-opacity"
-                >
-                  Kirim Pesan
-                </Link>
+                <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
+                  <Link
+                    href="/about"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-(--border) bg-(--bg) px-5 py-2.5 text-sm font-medium text-(--text-primary) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--text-secondary) hover:bg-(--surface) active:scale-[0.97]"
+                  >
+                    Lihat Profil Lengkap
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--text-primary) bg-(--text-primary) px-5 py-2.5 text-sm font-medium text-(--bg) shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 hover:shadow-md active:scale-[0.97]"
+                  >
+                    <span>Kirim Pesan</span>
+                    <ArrowRight
+                      size={15}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>

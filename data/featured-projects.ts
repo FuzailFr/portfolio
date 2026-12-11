@@ -2,11 +2,15 @@ export interface FeaturedProject {
   slug: string;
   repoName: string; // nama repo di GitHub untuk matching dan deduplikasi
   title: string;
+  role?: string;
   summary: string;
+  highlights?: string[];
   tech: string[];
   demoUrl?: string;
   sourceUrl: string;
-  screenshot?: string; // path di public/, contoh: "/images/projects/rouve.png"
+  screenshot?: string;
+  stars?: number;
+  updatedAt?: string;
 }
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
@@ -14,9 +18,14 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     slug: "antigravity-essentials",
     repoName: "antigravity-essentials",
     title: "Antigravity Essentials",
+    role: "Creator & Maintainer",
     summary:
-      "Universal developer rules dan skill bundle (Jagoan, Anti-Slop, Humanizer) untuk efisiensi token AI, clean code hygiene, dan optimasi prompt lintas IDE dan CLI.",
-    tech: ["Python", "AI", "CLI", "Markdown"],
+      "Kumpulan rules dan skill optimasi token AI untuk Antigravity, Cursor, Claude Code, dan ChatGPT dengan fokus pada efisiensi token, prinsip YAGNI, dan code hygiene.",
+    highlights: [
+      "Optimasi konteks & efisiensi token prompt untuk berbagai agent coding AI",
+      "Koleksi skill spesialis: Jagoan (engineering), Anti-Slop (kebersihan kode), dan Humanizer-ID",
+    ],
+    tech: ["JavaScript", "AI", "Markdown", "Prompt Engineering"],
     demoUrl: "",
     sourceUrl: "https://github.com/FuzailFr/antigravity-essentials",
     screenshot: undefined,
@@ -25,9 +34,14 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     slug: "rouve-co",
     repoName: "Rouve-Co.",
     title: "Rouve-Co.",
+    role: "Frontend Developer",
     summary:
-      "Platform katalog dan antarmuka web modern dengan arsitektur modular serta performa styling yang dioptimasi.",
-    tech: ["TypeScript", "CSS", "Next.js"],
+      "Website etalase dan katalog produk busana modern dengan tata letak responsif, performa ringan, dan antarmuka minimalis.",
+    highlights: [
+      "Komponen katalog produk responsif dengan tata letak adaptif mobile-first",
+      "Optimasi antarmuka statis untuk rendering cepat tanpa bloat",
+    ],
+    tech: ["CSS", "JavaScript", "HTML", "Responsive UI"],
     demoUrl: "https://rouve-co.vercel.app/",
     sourceUrl: "https://github.com/FuzailFr/Rouve-Co.",
     screenshot: undefined,
@@ -36,8 +50,13 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     slug: "zailtrack",
     repoName: "ZailTrack",
     title: "ZailTrack",
+    role: "Full-Stack Developer",
     summary:
-      "Sistem pemantauan dan tracking aktivitas dengan pencatatan terstruktur untuk efisiensi alur kerja pengembang.",
+      "Aplikasi pelacakan aktivitas dan manajemen tugas harian berbasis web dengan arsitektur komponen React/Next.js.",
+    highlights: [
+      "Dashboard pelacakan aktivitas dengan pengelolaan state terstruktur",
+      "Antarmuka cepat dengan fokus pada kenyamanan input dan keterbacaan data",
+    ],
     tech: ["TypeScript", "Next.js", "Tailwind CSS"],
     demoUrl: "https://zail-track.vercel.app",
     sourceUrl: "https://github.com/FuzailFr/ZailTrack",
@@ -47,9 +66,14 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     slug: "smart-waste-management",
     repoName: "Smart-Waste-Management",
     title: "Smart Waste Management",
+    role: "AI & IoT Developer",
     summary:
-      "Solusi cerdas klasifikasi dan pemantauan volume limbah berbasis model machine learning dan integrasi sensor IoT.",
-    tech: ["Python", "Machine Learning", "IoT", "HTML"],
+      "Purwarupa sistem pemilahan sampah cerdas yang menggabungkan antarmuka interaktif dengan konsep klasifikasi limbah dan sensor kapasitas.",
+    highlights: [
+      "Antarmuka monitoring status pemilahan limbah secara interaktif di browser",
+      "Konseptualisasi alur deteksi kategori sampah otomatis untuk smart sanitation",
+    ],
+    tech: ["HTML", "JavaScript", "Python", "IoT Concept"],
     demoUrl: "https://fuzailfr.github.io/Smart-Waste-Management/",
     sourceUrl: "https://github.com/FuzailFr/Smart-Waste-Management",
     screenshot: undefined,

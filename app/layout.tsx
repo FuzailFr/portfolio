@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Bricolage_Grotesque, Space_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -19,18 +19,44 @@ const spaceMono = Space_Mono({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://fuzaildev.web.id";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f2f4f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1115" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "./",
+  },
   title: {
     default: "Fuzail Fazle Rabbi — Software Engineer",
     template: "%s | Fuzail Fazle Rabbi",
   },
   description:
-    "Portfolio Fuzail Fazle Rabbi, Software Engineer dan Information Technology Student dengan fokus pada Backend Systems dan Artificial Intelligence.",
+    "Portfolio Fuzail Fazle Rabbi, Software Engineer & Informatics Engineering Student dengan fokus pada Backend Systems dan Artificial Intelligence.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     type: "website",
+    locale: "id_ID",
     url: SITE_URL,
     title: "Fuzail Fazle Rabbi — Software Engineer",
     description:
@@ -41,7 +67,8 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Fuzail Fazle Rabbi — Software Engineer",
+        type: "image/png",
+        alt: "Fuzail Fazle Rabbi — Software Engineer Portfolio",
       },
     ],
   },
@@ -54,6 +81,25 @@ export const metadata: Metadata = {
   },
   authors: [{ name: "Fuzail Fazle Rabbi", url: "https://github.com/FuzailFr" }],
   creator: "Fuzail Fazle Rabbi",
+};
+
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Fuzail Fazle Rabbi",
+  alternateName: "FuzailFr",
+  url: "https://fuzaildev.web.id/",
+  sameAs: ["https://github.com/FuzailFr"],
+  jobTitle: "Software Engineer & Informatics Engineering Student",
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: "Universitas Esa Unggul",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bekasi",
+    addressCountry: "ID",
+  },
 };
 
 const THEME_INIT_SCRIPT = `
@@ -76,6 +122,12 @@ export default function RootLayout({
   return (
     <html lang="id" data-theme="dark" className={`${bricolage.variable} ${spaceMono.variable}`} suppressHydrationWarning>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(PERSON_JSON_LD).replace(/</g, "\\u003c"),
+          }}
+        />
         <Script
           id="theme-initializer"
           strategy="beforeInteractive"
@@ -83,8 +135,14 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased flex flex-col min-h-screen">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:border focus:border-(--border) focus:bg-(--surface) focus:px-4 focus:py-2 focus:text-xs focus:font-mono focus:text-(--text-primary) focus:shadow-lg"
+        >
+          Langsung ke konten utama
+        </a>
         <Navbar />
-        <main className="flex-1 animate-entrance">{children}</main>
+        <main id="main-content" className="flex-1">{children}</main>
         <Footer />
         <Analytics />
       </body>

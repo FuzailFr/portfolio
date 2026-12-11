@@ -32,7 +32,7 @@ import {
   SiLinux,
   SiMarkdown,
 } from "react-icons/si";
-import { Code2, BrainCircuit, Globe } from "lucide-react";
+import { Code2, BrainCircuit, Globe, Database, Server, Workflow, Cpu } from "lucide-react";
 
 interface TechMeta {
   Icon: IconType | React.ComponentType<{ size?: number | string; className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
@@ -85,8 +85,11 @@ const TECH_MAP: Record<string, TechMeta> = {
   "node.js": { Icon: SiNodedotjs, brandColor: "#5FA04E" },
   nodejs: { Icon: SiNodedotjs, brandColor: "#5FA04E" },
   mysql: { Icon: SiMysql, brandColor: "#4479A1" },
+  "basis data": { Icon: Database, brandColor: "var(--accent)" },
   "rest api": { Icon: Globe, brandColor: "var(--accent)" },
   api: { Icon: Globe, brandColor: "var(--accent)" },
+  "backend systems": { Icon: Server, brandColor: "var(--accent)" },
+  "rekayasa web": { Icon: Globe, brandColor: "var(--accent)" },
 
   // Tools & Specialization
   git: { Icon: SiGit, brandColor: "#F05032" },
@@ -95,11 +98,19 @@ const TECH_MAP: Record<string, TechMeta> = {
   "ai / machine learning": { Icon: BrainCircuit, brandColor: "var(--accent)" },
   "machine learning": { Icon: BrainCircuit, brandColor: "var(--accent)" },
   ai: { Icon: BrainCircuit, brandColor: "var(--accent)" },
+  "ai integration": { Icon: BrainCircuit, brandColor: "var(--accent)" },
+  "ml pipeline": { Icon: Workflow, brandColor: "var(--accent)" },
+  "data pipeline": { Icon: Workflow, brandColor: "var(--accent)" },
+  "model integration": { Icon: Cpu, brandColor: "var(--accent)" },
+  algoritma: { Icon: Cpu, brandColor: "var(--accent)" },
   cli: { Icon: Code2, brandColor: "var(--accent)" },
-  backend: { Icon: Code2, brandColor: "var(--accent)" },
+  backend: { Icon: Server, brandColor: "var(--accent)" },
   iot: { Icon: BrainCircuit, brandColor: "var(--accent)" },
+  "iot concept": { Icon: BrainCircuit, brandColor: "var(--accent)" },
   markdown: { Icon: SiMarkdown, brandColor: "#000000" },
   prompt: { Icon: BrainCircuit, brandColor: "var(--accent)" },
+  "prompt engineering": { Icon: BrainCircuit, brandColor: "var(--accent)" },
+  "responsive ui": { Icon: Globe, brandColor: "var(--accent)" },
 };
 
 export interface TechIconProps {
