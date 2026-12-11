@@ -344,10 +344,6 @@ textarea {
     transform: none !important;
   }
 
-  .animate-marquee {
-    animation: none !important;
-  }
-
   .card-spotlight {
     display: none !important;
   }
