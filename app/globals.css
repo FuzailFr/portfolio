@@ -6,38 +6,79 @@
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+:root,
+[data-theme="carbon"],
 [data-theme="dark"] {
-  /* Matte Carbon Hardware Lab Palette */
-  --bg: #111112;
-  --bg-secondary: #18181a;
-  --surface: #1e1e21;
-  --border: #2e2e33;
-  --border-subtle: #232327;
-  --text-primary: #f4f4f2;
-  --text-secondary: #a1a1a8;
-  --text-muted: #71717a;
-  --accent: #f97316;
-  --accent-muted: rgba(249, 115, 22, 0.12);
-  --tone-emerald: #22c55e;
+  /* Matte Carbon — Soft Dark */
+  --bg: #151517;
+  --bg-secondary: #1b1b1e;
+  --surface: #222226;
+  --border: #323238;
+  --border-subtle: #27272c;
+  --text-primary: #efefe9;
+  --text-secondary: #a8a8b0;
+  --text-muted: #787882;
+  --accent: #ea8c4d;
+  --accent-muted: rgba(234, 140, 77, 0.13);
+  --tone-emerald: #4ade80;
   --tone-indigo: #a78bfa;
-  --tone-amber: #eab308;
+  --tone-amber: #facc15;
+  color-scheme: dark;
 }
 
+[data-theme="slate"] {
+  /* Nordic Slate — Soft Dark */
+  --bg: #161a20;
+  --bg-secondary: #1c2128;
+  --surface: #232932;
+  --border: #333b48;
+  --border-subtle: #282f3a;
+  --text-primary: #edf0f5;
+  --text-secondary: #9da7b5;
+  --text-muted: #707b8a;
+  --accent: #6ea8e5;
+  --accent-muted: rgba(110, 168, 229, 0.13);
+  --tone-emerald: #4cc38a;
+  --tone-indigo: #9b9ef0;
+  --tone-amber: #e5b84b;
+  color-scheme: dark;
+}
+
+[data-theme="concrete"],
 [data-theme="light"] {
-  /* Matte Concrete / Anodized Aluminum Palette */
-  --bg: #efefec;
-  --bg-secondary: #e4e4e0;
-  --surface: #f7f7f5;
-  --border: #d0d0ca;
-  --border-subtle: #dfdfd9;
-  --text-primary: #161618;
-  --text-secondary: #52525b;
-  --text-muted: #71717a;
-  --accent: #ea580c;
-  --accent-muted: rgba(234, 88, 12, 0.10);
-  --tone-emerald: #15803d;
-  --tone-indigo: #6d28d9;
-  --tone-amber: #b45309;
+  /* Warm Concrete — Soft Light */
+  --bg: #eeede8;
+  --bg-secondary: #e4e3dd;
+  --surface: #f6f5f1;
+  --border: #d2d1ca;
+  --border-subtle: #dfded7;
+  --text-primary: #1f1f22;
+  --text-secondary: #56565e;
+  --text-muted: #787880;
+  --accent: #d96b38;
+  --accent-muted: rgba(217, 107, 56, 0.11);
+  --tone-emerald: #2f855a;
+  --tone-indigo: #6b46c1;
+  --tone-amber: #b7791f;
+  color-scheme: light;
+}
+
+[data-theme="sage"] {
+  /* Sage Paper — Soft Light */
+  --bg: #eaeee9;
+  --bg-secondary: #dfe5de;
+  --surface: #f4f7f3;
+  --border: #c9d1c7;
+  --border-subtle: #d7dfd5;
+  --text-primary: #1d241e;
+  --text-secondary: #4e5950;
+  --text-muted: #6e7a70;
+  --accent: #3d7a64;
+  --accent-muted: rgba(61, 122, 100, 0.12);
+  --tone-emerald: #2f855a;
+  --tone-indigo: #5b6abf;
+  --tone-amber: #b7791f;
+  color-scheme: light;
 }
 
 html {
@@ -45,11 +86,6 @@ html {
   overflow-x: clip;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
-  color-scheme: dark;
-}
-
-html[data-theme="light"] {
-  color-scheme: light;
 }
 
 body {

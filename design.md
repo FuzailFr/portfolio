@@ -29,43 +29,16 @@ Dilarang menerapkan elemen berikut saat merevisi atau menambah komponen:
 
 ---
 
-## 2. Token Warna & Tema (`app/globals.css`)
+## 2. Token Warna & Tema (`app/globals.css` & `lib/themes.ts`)
 
-Seluruh warna dikelola di `app/globals.css` dan dipanggil di Tailwind CSS v4 menggunakan sintaks `property-(--token)`.
+Seluruh warna dikelola di `app/globals.css` dan dipanggil di Tailwind CSS v4 menggunakan sintaks `property-(--token)`. Pengguna dapat memilih dari 4 palet warna lembut (*soft*) lewat menu **Color Palette** di `Navbar.tsx`:
 
-### 2.1 Mode Gelap — *Matte Carbon Lab* (Default)
-| Token | Nilai | Penggunaan |
-| :--- | :--- | :--- |
-| `--bg` | `#111112` | Kanvas utama halaman |
-| `--bg-secondary` | `#18181a` | Latar seksi selang-seling (Hero, Experience) |
-| `--surface` | `#1e1e21` | Permukaan modul/kartu, panel, tombol sekunder, Command Palette |
-| `--border` | `#2e2e33` | Border kartu, input, dan tombol |
-| `--border-subtle` | `#232327` | Garis pemisah antar-seksi & footer |
-| `--text-primary` | `#f4f4f2` | Judul (H1–H3), teks prioritas tinggi |
-| `--text-secondary` | `#a1a1a8` | Paragraf, deskripsi proyek |
-| `--text-muted` | `#71717a` | Metadata teknis, timestamp, copyright |
-| `--accent` | `#f97316` | Signal Orange — aksen primer, tautan aktif, `:focus-visible` |
-| `--accent-muted` | `rgba(249, 115, 22, 0.12)` | Sorot kursor spotlight, highlight badge |
-| `--tone-emerald` | `#22c55e` | Indikator LED status live/sukses |
-| `--tone-indigo` | `#a78bfa` | Indikator kategori |
-| `--tone-amber` | `#eab308` | Indikator bintang/perhatian |
+1. **`carbon` (Default — Soft Dark):** Kanvas `#151517`, surface `#222226`, aksen *Warm Signal Orange* `#ea8c4d`.
+2. **`slate` (Nordic Slate — Soft Dark):** Kanvas `#161a20`, surface `#232932`, aksen *Soft Sky Blue* `#6ea8e5`.
+3. **`concrete` (Warm Concrete — Soft Light):** Kanvas `#eeede8`, surface `#f6f5f1`, aksen *Terracotta Orange* `#d96b38`.
+4. **`sage` (Sage Paper — Soft Light):** Kanvas `#eaeee9`, surface `#f4f7f3`, aksen *Soft Sage Green* `#3d7a64`.
 
-### 2.2 Mode Terang — *Matte Concrete / Anodized Aluminum*
-| Token | Nilai | Penggunaan |
-| :--- | :--- | :--- |
-| `--bg` | `#efefec` | Kanvas utama hangat & matte (tanpa silau putih murni) |
-| `--bg-secondary` | `#e4e4e0` | Latar seksi selang-seling |
-| `--surface` | `#f7f7f5` | Permukaan modul/kartu & panel |
-| `--border` | `#d0d0ca` | Border kartu & kontrol |
-| `--border-subtle` | `#dfdfd9` | Garis pemisah antar-seksi |
-| `--text-primary` | `#161618` | Judul & teks utama |
-| `--text-secondary` | `#52525b` | Paragraf & deskripsi |
-| `--text-muted` | `#71717a` | Metadata & label sekunder |
-| `--accent` | `#ea580c` | Deep Signal Orange (kontras WCAG AA+ di latar terang) |
-| `--accent-muted` | `rgba(234, 88, 12, 0.10)` | Latar highlight aksen |
-| `--tone-emerald` | `#15803d` | Indikator LED status live/sukses |
-| `--tone-indigo` | `#6d28d9` | Indikator kategori |
-| `--tone-amber` | `#b45309` | Indikator bintang/perhatian |
+Nilai `"dark"` dan `"light"` lama di `localStorage("theme")` dipetakan otomatis ke `"carbon"` dan `"concrete"` via `normalizeTheme()`.
 
 ---
 

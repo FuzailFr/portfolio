@@ -182,9 +182,9 @@ export default function CommandPalette({
       {
         id: "action-theme",
         group: "Aksi Cepat",
-        label: "Ganti Mode Gelap / Terang",
-        subtitle: "Ubah tampilan warna antara Matte Carbon & Matte Concrete",
-        keywords: "theme dark light mode gelap terang tema",
+        label: "Ganti Palet Tema Warna",
+        subtitle: "Matte Carbon, Nordic Slate, Warm Concrete & Sage Paper",
+        keywords: "theme dark light mode gelap terang tema palette warna",
         icon: SunMoon,
         perform: () => {
           onToggleTheme();

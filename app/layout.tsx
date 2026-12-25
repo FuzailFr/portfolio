@@ -24,8 +24,8 @@ const SITE_URL =
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#efefec" },
-    { media: "(prefers-color-scheme: dark)", color: "#111112" },
+    { media: "(prefers-color-scheme: light)", color: "#eeede8" },
+    { media: "(prefers-color-scheme: dark)", color: "#151517" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -106,10 +106,11 @@ const THEME_INIT_SCRIPT = `
 (function () {
   try {
     var stored = localStorage.getItem("theme");
-    var theme = stored === "light" || stored === "dark" ? stored : "dark";
+    var map = { dark: "carbon", light: "concrete", carbon: "carbon", slate: "slate", concrete: "concrete", sage: "sage" };
+    var theme = (stored && map[stored]) || "carbon";
     document.documentElement.setAttribute("data-theme", theme);
   } catch (e) {
-    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.setAttribute("data-theme", "carbon");
   }
 })();
 `;
@@ -120,7 +121,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" data-theme="dark" className={`${bricolage.variable} ${spaceMono.variable}`} suppressHydrationWarning>
+    <html lang="id" data-theme="carbon" className={`${bricolage.variable} ${spaceMono.variable}`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"

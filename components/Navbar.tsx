@@ -3,9 +3,10 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, FolderKanban, User, Send, Moon, Sun, Search } from "lucide-react";
+import { Home, FolderKanban, User, Send, Palette, Check, Search } from "lucide-react";
 import CommandPalette from "@/components/CommandPalette";
 import { getDirectionTransitionTypes } from "@/lib/navigation";
+import { THEMES, DEFAULT_THEME, normalizeTheme, type ThemeId } from "@/lib/themes";
 
 const NAV_LINKS = [
   { href: "/", label: "Home", icon: Home },
@@ -14,11 +15,11 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact", icon: Send },
 ];
 
-type Theme = "dark" | "light";
-
 export default function Navbar() {
   const pathname = usePathname();
   const [commandOpen, setCommandOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState<"desktop" | "mobile" | null>(null);
+  const [activeTheme, setActiveTheme] = useState<ThemeId>(DEFAULT_THEME);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [indicator, setIndicator] = useState<{ left: number; width: number; ready: boolean }>({
     left: 0,
@@ -28,14 +29,47 @@ export default function Navbar() {
   const fallbackTimerRef = useRef<number | null>(null);
   const navListRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const desktopPaletteRef = useRef<HTMLDivElement>(null);
+  const mobilePaletteRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const current = normalizeTheme(document.documentElement.getAttribute("data-theme"));
+      setActiveTheme(current);
+    });
     return () => {
+      window.cancelAnimationFrame(frame);
       if (fallbackTimerRef.current) {
         window.clearTimeout(fallbackTimerRef.current);
       }
     };
   }, []);
+
+  // Tutup menu palet saat klik di luar atau tekan Escape
+  useEffect(() => {
+    if (!paletteOpen) return;
+
+    const handlePointerDown = (e: MouseEvent) => {
+      const container =
+        paletteOpen === "desktop" ? desktopPaletteRef.current : mobilePaletteRef.current;
+      if (container && !container.contains(e.target as Node)) {
+        setPaletteOpen(null);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setPaletteOpen(null);
+      }
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [paletteOpen]);
 
   // Garis progres scroll tipis di bagian paling atas viewport
   useEffect(() => {
@@ -118,13 +152,15 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", handleGlobalKeyDown);
   }, []);
 
-  const toggleTheme = useCallback(() => {
+  const selectTheme = useCallback((next: ThemeId) => {
     const root = document.documentElement;
-    const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
-    const next: Theme = current === "dark" ? "light" : "dark";
+    const current = normalizeTheme(root.getAttribute("data-theme"));
+    setPaletteOpen(null);
+    if (current === next) return;
 
     const applyTheme = () => {
       root.setAttribute("data-theme", next);
+      setActiveTheme(next);
       try {
         localStorage.setItem("theme", next);
       } catch {
@@ -154,6 +190,65 @@ export default function Navbar() {
       root.classList.remove("theme-fallback");
     }, 320);
   }, []);
+
+  const cycleTheme = useCallback(() => {
+    const current = normalizeTheme(document.documentElement.getAttribute("data-theme"));
+    const idx = THEMES.findIndex((t) => t.id === current);
+    const next = THEMES[(idx + 1) % THEMES.length].id;
+    selectTheme(next);
+  }, [selectTheme]);
+
+  const renderPaletteMenu = () => (
+    <div
+      role="menu"
+      aria-label="Pilih palet tema warna"
+      className="animate-popover absolute right-0 top-full mt-2.5 z-[70] w-60 rounded-lg border border-(--border) bg-(--surface) p-1.5 shadow-2xl origin-top-right"
+    >
+      <div className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-(--text-muted) border-b border-(--border-subtle) mb-1">
+        Color Palette
+      </div>
+      <div className="space-y-0.5">
+        {THEMES.map((theme) => {
+          const isSelected = activeTheme === theme.id;
+          return (
+            <button
+              key={theme.id}
+              type="button"
+              role="menuitemradio"
+              aria-checked={isSelected}
+              onClick={() => selectTheme(theme.id)}
+              className={`flex w-full items-center justify-between gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors duration-[180ms] ${
+                isSelected
+                  ? "bg-(--accent-muted) text-(--text-primary)"
+                  : "text-(--text-secondary) hover:bg-(--bg-secondary) hover:text-(--text-primary)"
+              }`}
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <span
+                  data-theme={theme.id}
+                  aria-hidden="true"
+                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-(--border) bg-(--bg) shadow-xs"
+                >
+                  <span className="h-2.5 w-2.5 rounded-full bg-(--accent)" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-medium text-(--text-primary) truncate">
+                    {theme.label}
+                  </span>
+                  <span className="block text-[10px] font-mono text-(--text-muted)">
+                    {theme.mode}
+                  </span>
+                </span>
+              </span>
+              {isSelected && (
+                <Check size={13} className="shrink-0 text-(--accent)" aria-hidden="true" />
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   const isRouteActive = (href: string) =>
     href === "/"
@@ -240,16 +335,26 @@ export default function Navbar() {
             </kbd>
           </button>
 
-          {/* Theme Toggle */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Ganti mode tampilan gelap atau terang"
-            className="relative ml-0.5 flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border text-(--text-secondary) transition-[background-color,border-color,color,transform] duration-[180ms] hover:bg-(--surface) hover:text-(--text-primary) hover:border-(--text-muted) border-(--border) active:scale-95"
-          >
-            <Sun size={14} className="theme-icon-sun" aria-hidden="true" />
-            <Moon size={14} className="theme-icon-moon" aria-hidden="true" />
-          </button>
+          {/* Color Palette Menu */}
+          <div ref={desktopPaletteRef} className="relative ml-0.5">
+            <button
+              type="button"
+              onClick={() =>
+                setPaletteOpen((prev) => (prev === "desktop" ? null : "desktop"))
+              }
+              aria-expanded={paletteOpen === "desktop"}
+              aria-haspopup="menu"
+              aria-label="Pilih palet tema warna"
+              className={`flex h-8 w-8 items-center justify-center rounded-full border transition-[background-color,border-color,color,transform] duration-[180ms] active:scale-95 ${
+                paletteOpen === "desktop"
+                  ? "border-(--accent) bg-(--accent-muted) text-(--accent)"
+                  : "border-(--border) text-(--text-secondary) hover:bg-(--surface) hover:text-(--text-primary) hover:border-(--text-muted)"
+              }`}
+            >
+              <Palette size={14} aria-hidden="true" />
+            </button>
+            {paletteOpen === "desktop" && renderPaletteMenu()}
+          </div>
         </nav>
       </div>
 
@@ -279,15 +384,25 @@ export default function Navbar() {
             >
               <Search size={15} aria-hidden="true" />
             </button>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label="Ganti mode tampilan gelap atau terang"
-              className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border text-(--text-secondary) border-(--border) bg-(--surface)/80 active:scale-95 transition-[color,background-color,transform] duration-[180ms] hover:text-(--text-primary)"
-            >
-              <Sun size={16} className="theme-icon-sun" aria-hidden="true" />
-              <Moon size={16} className="theme-icon-moon" aria-hidden="true" />
-            </button>
+            <div ref={mobilePaletteRef} className="relative">
+              <button
+                type="button"
+                onClick={() =>
+                  setPaletteOpen((prev) => (prev === "mobile" ? null : "mobile"))
+                }
+                aria-expanded={paletteOpen === "mobile"}
+                aria-haspopup="menu"
+                aria-label="Pilih palet tema warna"
+                className={`flex h-9 w-9 items-center justify-center rounded-lg border active:scale-95 transition-[color,background-color,border-color,transform] duration-[180ms] ${
+                  paletteOpen === "mobile"
+                    ? "border-(--accent) bg-(--accent-muted) text-(--accent)"
+                    : "border-(--border) bg-(--surface)/80 text-(--text-secondary) hover:text-(--text-primary)"
+                }`}
+              >
+                <Palette size={15} aria-hidden="true" />
+              </button>
+              {paletteOpen === "mobile" && renderPaletteMenu()}
+            </div>
           </div>
         </nav>
       </header>
@@ -334,7 +449,7 @@ export default function Navbar() {
       <CommandPalette
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
-        onToggleTheme={toggleTheme}
+        onToggleTheme={cycleTheme}
       />
     </>
   );
