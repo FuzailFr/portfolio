@@ -13,14 +13,14 @@ export const metadata: Metadata = {
     description:
       "Profil profesional, keahlian teknis, riwayat pengalaman kerja, dan latar belakang pendidikan Fuzail Fazle Rabbi.",
     url: "/about",
-    images: [{ url: "/og-image.png?v=3", width: 1200, height: 630, type: "image/png" }],
+    images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Tentang & Pengalaman | Fuzail Fazle Rabbi",
     description:
       "Profil profesional, keahlian teknis, riwayat pengalaman kerja, dan latar belakang pendidikan Fuzail Fazle Rabbi.",
-    images: ["/og-image.png?v=3"],
+    images: ["/og-image.png?v=4"],
   },
 };
 

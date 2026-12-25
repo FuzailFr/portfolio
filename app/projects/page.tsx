@@ -17,14 +17,14 @@ export const metadata: Metadata = {
     description:
       "Koleksi proyek perangkat lunak, sistem backend, dan repositori open-source oleh Fuzail Fazle Rabbi.",
     url: "/projects",
-    images: [{ url: "/og-image.png?v=3", width: 1200, height: 630, type: "image/png" }],
+    images: [{ url: "/og-image.png?v=4", width: 1200, height: 630, type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Proyek & Portofolio | Fuzail Fazle Rabbi",
     description:
       "Koleksi proyek perangkat lunak, sistem backend, dan repositori open-source oleh Fuzail Fazle Rabbi.",
-    images: ["/og-image.png?v=3"],
+    images: ["/og-image.png?v=4"],
   },
 };
 

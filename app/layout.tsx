@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     siteName: "Fuzail Fazle Rabbi",
     images: [
       {
-        url: "/og-image.png?v=3",
+        url: "/og-image.png?v=4",
         width: 1200,
         height: 630,
         type: "image/png",
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     title: "Fuzail Fazle Rabbi — Software Engineer",
     description:
       "Software Engineer dengan fokus pada Backend Systems dan Artificial Intelligence.",
-    images: ["/og-image.png?v=3"],
+    images: ["/og-image.png?v=4"],
   },
   authors: [{ name: "Fuzail Fazle Rabbi", url: "https://github.com/FuzailFr" }],
   creator: "Fuzail Fazle Rabbi",
