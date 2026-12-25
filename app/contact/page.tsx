@@ -8,6 +8,20 @@ export const metadata: Metadata = {
   title: "Kontak & Dukungan",
   description:
     "Hubungi Fuzail Fazle Rabbi untuk peluang kerja sama rekayasa perangkat lunak atau kirimkan dukungan pengembangan.",
+  openGraph: {
+    title: "Kontak & Dukungan | Fuzail Fazle Rabbi",
+    description:
+      "Hubungi Fuzail Fazle Rabbi untuk peluang kerja sama rekayasa perangkat lunak atau kirimkan dukungan pengembangan.",
+    url: "/contact",
+    images: [{ url: "/og-image.png?v=3", width: 1200, height: 630, type: "image/png" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kontak & Dukungan | Fuzail Fazle Rabbi",
+    description:
+      "Hubungi Fuzail Fazle Rabbi untuk peluang kerja sama rekayasa perangkat lunak atau kirimkan dukungan pengembangan.",
+    images: ["/og-image.png?v=3"],
+  },
 };
 
 export default function ContactPage() {
