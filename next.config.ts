@@ -2,11 +2,11 @@ import type { NextConfig } from "next";
 
 const ContentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://vitals.vercel-insights.com;
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://vitals.vercel-insights.com https://static.cloudflareinsights.com;
   style-src 'self' 'unsafe-inline';
   img-src 'self' blob: data: https://avatars.githubusercontent.com;
   font-src 'self' data:;
-  connect-src 'self' https://api.github.com https://vitals.vercel-insights.com https://va.vercel-scripts.com;
+  connect-src 'self' https://api.github.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://cloudflareinsights.com;
   frame-ancestors 'none';
   form-action 'self';
   base-uri 'self';
