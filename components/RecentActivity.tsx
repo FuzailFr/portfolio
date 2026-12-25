@@ -27,6 +27,7 @@ export default function RecentActivity({ repos }: RecentActivityProps) {
           </div>
           <Link
             href="/projects"
+            transitionTypes={["nav-forward"]}
             className="group mt-3 inline-flex items-center gap-1.5 text-xs font-mono text-(--accent) hover:underline sm:mt-0"
           >
             <span>Lihat semua</span>
@@ -46,7 +47,7 @@ export default function RecentActivity({ repos }: RecentActivityProps) {
               target="_blank"
               rel="noopener noreferrer"
               style={{ "--stagger-index": idx } as React.CSSProperties}
-              className="animate-stagger-item group flex min-w-0 flex-col justify-between rounded-xl border border-(--border) bg-(--surface) p-5 transition-colors duration-200 hover:border-(--accent) hover:bg-(--bg-secondary)/60 focus-visible:border-(--accent) active:scale-[0.99]"
+              className="animate-stagger-item group flex min-w-0 flex-col justify-between rounded-lg border border-(--border) bg-(--surface) p-5 transition-[border-color,background-color] duration-[180ms] ease-(--ease-smooth) hover:border-(--accent) hover:bg-(--bg-secondary)/80 focus-visible:border-(--accent) active:scale-[0.99]"
             >
               <div className="min-w-0">
                 <div className="flex items-center justify-between gap-2 min-w-0">

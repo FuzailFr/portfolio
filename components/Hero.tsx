@@ -17,7 +17,11 @@ export default function Hero({ profile }: HeroProps) {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--accent-muted),transparent_70%)] opacity-80"
+        className="hardware-grid pointer-events-none absolute inset-0 opacity-70"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--accent-muted),transparent_68%)] opacity-85"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-8 py-10 sm:py-20 md:pt-32 md:pb-24">
         <div className="grid gap-8 sm:gap-10 md:grid-cols-[1.5fr_1fr] md:items-center">
@@ -73,24 +77,25 @@ export default function Hero({ profile }: HeroProps) {
             >
               <Link
                 href="/projects"
-                className="col-span-2 sm:col-span-1 group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--text-primary) bg-(--text-primary) px-5 py-2.5 text-sm font-medium text-(--bg) shadow-sm transition-all duration-200 hover:opacity-90 hover:shadow-md active:scale-[0.97] active:opacity-85"
+                transitionTypes={["nav-forward"]}
+                className="col-span-2 sm:col-span-1 group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--text-primary) bg-(--text-primary) px-5 py-2.5 text-sm font-medium text-(--bg) shadow-sm transition-[background-color,border-color,opacity,transform] duration-[180ms] ease-(--ease-smooth) hover:opacity-90 active:scale-[0.97] active:opacity-85"
               >
                 <span>Lihat Proyek</span>
                 <ArrowRight
                   size={15}
                   aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="transition-transform duration-[180ms] ease-(--ease-smooth) group-hover:translate-x-0.5"
                 />
               </Link>
               <a
                 href="/cv.pdf"
                 download
-                className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--border) bg-(--surface) px-4 py-2.5 text-sm font-medium text-(--text-primary) transition-all duration-200 hover:border-(--accent) hover:bg-(--bg-secondary) active:scale-[0.97] active:bg-(--accent-muted)"
+                className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--border) bg-(--surface) px-4 py-2.5 text-sm font-medium text-(--text-primary) transition-[background-color,border-color,color,transform] duration-[180ms] ease-(--ease-smooth) hover:border-(--accent) hover:bg-(--bg-secondary) active:scale-[0.97] active:bg-(--accent-muted)"
               >
                 <Download
                   size={15}
                   aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-y-0.5"
+                  className="transition-transform duration-[180ms] ease-(--ease-smooth) group-hover:translate-y-0.5"
                 />
                 <span>Download CV</span>
               </a>
@@ -98,7 +103,7 @@ export default function Hero({ profile }: HeroProps) {
                 href="https://github.com/FuzailFr"
                 target="_blank"
                 rel="noopener noreferrer me"
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-(--border) sm:border-transparent bg-(--surface)/50 sm:bg-transparent px-3.5 py-2.5 text-sm font-medium text-(--text-secondary) transition-all duration-200 hover:bg-(--surface) hover:text-(--text-primary) active:scale-[0.97]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-(--border) sm:border-transparent bg-(--surface)/50 sm:bg-transparent px-3.5 py-2.5 text-sm font-medium text-(--text-secondary) transition-[background-color,border-color,color,transform] duration-[180ms] ease-(--ease-smooth) hover:bg-(--surface) hover:text-(--text-primary) active:scale-[0.97]"
               >
                 <Github size={16} aria-hidden="true" />
                 <span>GitHub</span>
@@ -113,7 +118,7 @@ export default function Hero({ profile }: HeroProps) {
           >
             <div className="relative group">
               {/* Bingkai luar beraksen presisi */}
-              <div className="relative h-44 w-44 sm:h-64 sm:w-64 md:h-72 md:w-72 overflow-hidden rounded-2xl border-2 border-(--border) bg-(--surface) shadow-2xl transition-colors duration-300 group-hover:border-(--accent)/60">
+              <div className="relative h-44 w-44 sm:h-64 sm:w-64 md:h-72 md:w-72 overflow-hidden rounded-lg border border-(--border) bg-(--surface) shadow-xl transition-colors duration-[180ms] group-hover:border-(--accent)/70">
                 <Image
                   src={profile.avatarUrl}
                   alt="Foto profil GitHub Fuzail Fazle Rabbi"

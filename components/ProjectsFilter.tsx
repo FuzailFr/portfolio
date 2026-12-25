@@ -197,7 +197,7 @@ export default function ProjectsFilter({
                 id="stack-filter-popover"
                 role="dialog"
                 aria-label="Pilih filter teknologi"
-                className="animate-popover absolute left-0 top-full mt-2 z-40 w-[min(90vw,340px)] rounded-xl border border-(--border) bg-(--surface) p-3 shadow-2xl"
+                className="animate-popover absolute left-0 top-full mt-2 z-40 w-[min(90vw,340px)] rounded-lg border border-(--border) bg-(--surface) p-3 shadow-2xl"
               >
                 <div className="flex items-center justify-between border-b border-(--border-subtle) pb-2 mb-2.5">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-(--text-muted)">
@@ -310,7 +310,7 @@ export default function ProjectsFilter({
               <div
                 key={`${selectedLanguage}-${repo.id}`}
                 style={{ "--stagger-index": idx } as React.CSSProperties}
-                className="animate-stagger-item group flex flex-col justify-between gap-4 py-5 px-3 -mx-3 rounded-xl transition-colors duration-200 hover:bg-(--surface)/70 sm:flex-row sm:items-baseline"
+                className="animate-stagger-item group flex flex-col justify-between gap-4 py-5 px-3 -mx-3 rounded-lg transition-colors duration-[180ms] hover:bg-(--surface)/70 sm:flex-row sm:items-baseline"
               >
                 <div className="min-w-0 flex-1 max-w-2xl">
                   <div className="flex flex-wrap items-center gap-3">

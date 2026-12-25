@@ -344,7 +344,7 @@ export default function FeaturedProjectCard({
     <article
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className="group relative flex flex-col w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-(--border) bg-(--surface) transition-[border-color,box-shadow] duration-300 hover:shadow-lg hover:border-(--accent)/80"
+      className="group relative flex flex-col w-full min-w-0 max-w-full overflow-hidden rounded-lg border border-(--border) bg-(--surface) transition-[border-color,box-shadow] duration-[180ms] ease-(--ease-smooth) hover:shadow-lg hover:border-(--accent)/80"
     >
       <div
         aria-hidden="true"

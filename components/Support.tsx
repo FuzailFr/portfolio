@@ -39,7 +39,7 @@ export default function Support() {
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div
           onMouseMove={handleMouseMove}
-          className="group relative overflow-hidden rounded-2xl border border-(--border) bg-(--surface) p-5 sm:p-10 shadow-sm transition-[border-color] duration-300 hover:border-(--accent)/60"
+          className="group relative overflow-hidden rounded-lg border border-(--border) bg-(--surface) p-5 sm:p-10 shadow-sm transition-[border-color] duration-[180ms] hover:border-(--accent)/60"
         >
           <div
             aria-hidden="true"
@@ -66,7 +66,7 @@ export default function Support() {
                   href={SAWERIA_PROFILE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/btn inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--text-primary) bg-(--text-primary) px-5 py-2.5 text-sm font-medium text-(--bg) shadow-sm transition-all duration-200 hover:opacity-90 hover:shadow-md active:scale-[0.97]"
+                  className="group/btn inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--text-primary) bg-(--text-primary) px-5 py-2.5 text-sm font-medium text-(--bg) shadow-sm transition-[background-color,border-color,opacity,transform] duration-[180ms] hover:opacity-90 active:scale-[0.97]"
                 >
                   <span>Dukung via Saweria</span>
                   <ExternalLink
@@ -104,7 +104,7 @@ export default function Support() {
 
             {/* Sisi Kanan: Bingkai QR Terpusat & Rapi */}
             <div className="flex flex-col items-center md:items-end border-t border-(--border-subtle) pt-6 md:border-t-0 md:pt-0">
-              <div className="w-40 sm:w-44 md:w-48 overflow-hidden rounded-xl border border-(--border) bg-(--bg) p-3 sm:p-3.5 shadow-sm transition-transform duration-300 hover:scale-[1.02]">
+              <div className="w-40 sm:w-44 md:w-48 overflow-hidden rounded-lg border border-(--border) bg-(--bg) p-3 sm:p-3.5 shadow-sm transition-colors duration-[180ms] group-hover:border-(--accent)/50">
                 <div className="overflow-hidden rounded-lg bg-white p-1.5">
                   <Image
                     src="/images/saweria-qr.png"

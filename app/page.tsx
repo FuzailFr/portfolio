@@ -8,6 +8,7 @@ import LanguageDistribution from "@/components/LanguageDistribution";
 import RecentActivity from "@/components/RecentActivity";
 import FeaturedProjectCard from "@/components/FeaturedProjectCard";
 import ScrollReveal from "@/components/ScrollReveal";
+import PageTransition from "@/components/PageTransition";
 import { FEATURED_PROJECTS } from "@/data/featured-projects";
 import {
   getGithubProfile,
@@ -36,7 +37,8 @@ export default async function Home() {
   const lastActiveFormatted = formatRelativeTime(profile.updatedAt);
 
   return (
-    <div>
+    <PageTransition>
+      <div>
       {/* 1. Hero dengan Avatar GitHub 2-Kolom Asimetris */}
       <Hero profile={profile} />
 
@@ -77,6 +79,7 @@ export default async function Home() {
               </div>
               <Link
                 href="/projects"
+                transitionTypes={["nav-forward"]}
                 className="group mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-(--accent) hover:underline sm:mt-0"
               >
                 <span>Jelajahi semua proyek</span>
@@ -104,11 +107,11 @@ export default async function Home() {
 
           {/* Section Ajakan Diskusi / Hubungi dengan skala visual kontras */}
           <ScrollReveal>
-            <div className="mt-10 sm:mt-16 rounded-2xl border border-(--border) bg-gradient-to-r from-(--surface) to-(--bg-secondary) p-5 sm:p-8 md:p-12 shadow-sm">
+            <div className="mt-10 sm:mt-16 rounded-lg border border-(--border) bg-(--surface) p-5 sm:p-8 md:p-12 shadow-sm">
               <div className="flex flex-col gap-5 sm:gap-6 md:flex-row md:items-center md:justify-between">
                 <div className="max-w-2xl">
                   <span className="text-xs font-mono uppercase tracking-wider text-(--accent)">
-                    Kolaborasi &amp; Karir
+                    01 // Kolaborasi &amp; Karir
                   </span>
                   <h3 className="mt-1.5 sm:mt-2 text-xl font-bold tracking-tight text-(--text-primary) sm:text-3xl">
                     Siap membangun sistem terukur bersama?
@@ -121,19 +124,21 @@ export default async function Home() {
                 <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
                   <Link
                     href="/about"
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-(--border) bg-(--bg) px-5 py-2.5 text-sm font-medium text-(--text-primary) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--text-secondary) hover:bg-(--surface) active:scale-[0.97]"
+                    transitionTypes={["nav-forward"]}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-(--border) bg-(--bg) px-5 py-2.5 text-sm font-medium text-(--text-primary) transition-[background-color,border-color,color,transform] duration-[180ms] hover:border-(--accent) hover:bg-(--surface) active:scale-[0.97]"
                   >
                     Lihat Profil Lengkap
                   </Link>
                   <Link
                     href="/contact"
-                    className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--text-primary) bg-(--text-primary) px-5 py-2.5 text-sm font-medium text-(--bg) shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 hover:shadow-md active:scale-[0.97]"
+                    transitionTypes={["nav-forward"]}
+                    className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--text-primary) bg-(--text-primary) px-5 py-2.5 text-sm font-medium text-(--bg) shadow-sm transition-[background-color,border-color,opacity,transform] duration-[180ms] hover:opacity-90 active:scale-[0.97]"
                   >
                     <span>Kirim Pesan</span>
                     <ArrowRight
                       size={15}
                       aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:translate-x-0.5"
+                      className="transition-transform duration-[180ms] group-hover:translate-x-0.5"
                     />
                   </Link>
                 </div>
@@ -142,6 +147,7 @@ export default async function Home() {
           </ScrollReveal>
         </div>
       </section>
-    </div>
+      </div>
+    </PageTransition>
   );
 }

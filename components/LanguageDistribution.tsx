@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import TechIcon from "@/components/TechIcon";
 import type { LanguageStat } from "@/lib/github";
 
@@ -18,6 +18,35 @@ const SEGMENT_OPACITIES = [
 
 export default function LanguageDistribution({ stats }: LanguageDistributionProps) {
   const [activeLanguage, setActiveLanguage] = useState<string | null>(null);
+  const [barVisible, setBarVisible] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el) return;
+
+    if (
+      typeof window === "undefined" ||
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const frame = window.requestAnimationFrame(() => setBarVisible(true));
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setBarVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   if (stats.length === 0) return null;
 
@@ -49,9 +78,12 @@ export default function LanguageDistribution({ stats }: LanguageDistributionProp
 
         {/* Visual Progress Bar Komposisi */}
         <div
+          ref={barRef}
           role="img"
           aria-label={`Distribusi bahasa pemrograman: ${summaryLabel}`}
-          className="mt-4 flex h-3 w-full overflow-hidden rounded-full bg-(--border-subtle)"
+          className={`lang-bar-fill mt-4 flex h-3 w-full overflow-hidden rounded-full bg-(--border-subtle) ${
+            barVisible ? "is-visible" : ""
+          }`}
         >
           {stats.map((stat, idx) => {
             const isHighlighted = activeLanguage === stat.language;
@@ -95,7 +127,7 @@ export default function LanguageDistribution({ stats }: LanguageDistributionProp
                 onFocus={() => setActiveLanguage(stat.language)}
                 onBlur={() => setActiveLanguage(null)}
                 aria-pressed={isHighlighted}
-                className={`flex items-center gap-2 rounded border px-3 py-1.5 text-xs font-mono transition-all duration-200 ${
+                className={`flex items-center gap-2 rounded border px-3 py-1.5 text-xs font-mono transition-[background-color,border-color,color,opacity] duration-[180ms] ${
                   isHighlighted
                     ? "border-(--accent) bg-(--accent-muted) text-(--text-primary)"
                     : isDimmed

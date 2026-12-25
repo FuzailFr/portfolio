@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useMemo, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { getDirectionTransitionTypes } from "@/lib/navigation";
 import {
   Search,
   Home,
@@ -43,6 +44,7 @@ export default function CommandPalette({
   onToggleTheme,
 }: CommandPaletteProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const [rendered, setRendered] = useState(open);
   const [closing, setClosing] = useState(false);
   const [query, setQuery] = useState("");
@@ -107,8 +109,9 @@ export default function CommandPalette({
 
   const commands = useMemo<CommandItem[]>(() => {
     const navigateTo = (href: string) => {
+      const transitionTypes = getDirectionTransitionTypes(pathname, href);
       onClose();
-      router.push(href);
+      router.push(href, transitionTypes ? { transitionTypes } : undefined);
     };
 
     const openExternal = (url: string) => {
@@ -180,7 +183,7 @@ export default function CommandPalette({
         id: "action-theme",
         group: "Aksi Cepat",
         label: "Ganti Mode Gelap / Terang",
-        subtitle: "Ubah tampilan warna antara Dark Slate & Soft Mist",
+        subtitle: "Ubah tampilan warna antara Matte Carbon & Matte Concrete",
         keywords: "theme dark light mode gelap terang tema",
         icon: SunMoon,
         perform: () => {
@@ -248,7 +251,7 @@ export default function CommandPalette({
     ];
 
     return [...navCommands, ...projectCommands, ...actionCommands];
-  }, [copiedUrl, onClose, onToggleTheme, router]);
+  }, [copiedUrl, onClose, onToggleTheme, pathname, router]);
 
   const filteredCommands = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -334,7 +337,7 @@ export default function CommandPalette({
 
       {/* Modal Container */}
       <div
-        className={`relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-(--border) bg-(--surface) shadow-2xl ${
+        className={`relative z-10 w-full max-w-xl overflow-hidden rounded-lg border border-(--border) bg-(--surface) shadow-2xl ${
           closing ? "animate-command-out" : "animate-command-in"
         }`}
       >
@@ -388,7 +391,7 @@ export default function CommandPalette({
                           data-cmd-index={flatIndex}
                           onMouseEnter={() => setActiveIndex(flatIndex)}
                           onClick={item.perform}
-                          className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                          className={`flex w-full items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left transition-colors duration-[180ms] ${
                             isActive
                               ? "bg-(--accent-muted) text-(--text-primary)"
                               : "text-(--text-secondary) hover:bg-(--bg-secondary)/60"

@@ -41,7 +41,7 @@ export default async function About() {
         <div className="mt-8 sm:mt-12 grid gap-8 sm:gap-12 md:grid-cols-[1fr_1.8fr] md:gap-16 items-start">
           {/* Sisi Kiri: Foto Profil GitHub / Lokal + Quick Cards */}
           <div className="flex flex-col gap-5 sm:gap-6 items-center md:items-start w-full">
-            <div className="relative aspect-square w-full max-w-[200px] sm:max-w-[260px] md:max-w-[320px] overflow-hidden rounded-2xl border-2 border-(--border) bg-(--surface) shadow-lg">
+            <div className="relative aspect-square w-full max-w-[200px] sm:max-w-[260px] md:max-w-[320px] overflow-hidden rounded-lg border border-(--border) bg-(--surface) shadow-lg">
               <Image
                 src={profile.avatarUrl}
                 alt="Foto profil Fuzail Fazle Rabbi"
@@ -53,7 +53,7 @@ export default async function About() {
             </div>
 
             {/* Kotak Ringkasan Singkat Mahasiswa */}
-            <div className="w-full max-w-sm md:max-w-[320px] rounded-xl border border-(--border) bg-(--surface) p-4 sm:p-5 text-xs font-mono space-y-2.5 text-(--text-secondary)">
+            <div className="w-full max-w-sm md:max-w-[320px] rounded-lg border border-(--border) bg-(--surface) p-4 sm:p-5 text-xs font-mono space-y-2.5 text-(--text-secondary)">
               <div className="flex justify-between gap-2">
                 <span className="text-(--text-muted) shrink-0">Status:</span>
                 <span className="font-semibold text-(--text-primary) text-right">Mahasiswa Aktif (Semester 7)</span>
@@ -103,19 +103,20 @@ export default async function About() {
             <div className="mt-8 sm:mt-10 grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5 sm:gap-4">
               <Link
                 href="/contact"
-                className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--text-primary) bg-(--text-primary) px-5 py-2.5 text-sm font-medium text-(--bg) shadow-sm transition-all duration-200 hover:opacity-90 hover:shadow-md active:scale-[0.97]"
+                transitionTypes={["nav-forward"]}
+                className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--text-primary) bg-(--text-primary) px-5 py-2.5 text-sm font-medium text-(--bg) shadow-sm transition-[background-color,border-color,opacity,transform] duration-[180ms] ease-(--ease-smooth) hover:opacity-90 active:scale-[0.97]"
               >
                 <span>Mulai Percakapan</span>
                 <ArrowRight
                   size={15}
                   aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="transition-transform duration-[180ms] group-hover:translate-x-0.5"
                 />
               </Link>
               <a
                 href="/cv.pdf"
                 download
-                className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--border) bg-(--surface) px-5 py-2.5 text-sm font-medium text-(--text-primary) transition-all duration-200 hover:border-(--accent) hover:bg-(--bg-secondary) active:scale-[0.97]"
+                className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-(--border) bg-(--surface) px-5 py-2.5 text-sm font-medium text-(--text-primary) transition-[background-color,border-color,color,transform] duration-[180ms] ease-(--ease-smooth) hover:border-(--accent) hover:bg-(--bg-secondary) active:scale-[0.97]"
               >
                 <Download
                   size={15}

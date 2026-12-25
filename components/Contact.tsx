@@ -118,11 +118,18 @@ export default function Contact() {
     }
   };
 
+  const cardRafRef = useRef<number>(0);
+
   const handleCardMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const el = e.currentTarget;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (cardRafRef.current) window.cancelAnimationFrame(cardRafRef.current);
+    cardRafRef.current = window.requestAnimationFrame(() => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${clientX - rect.left}px`);
+      el.style.setProperty("--my", `${clientY - rect.top}px`);
+    });
   };
 
   return (
@@ -169,17 +176,17 @@ export default function Contact() {
                 key={card.label}
                 onMouseMove={handleCardMouseMove}
                 style={{ "--stagger-index": idx } as React.CSSProperties}
-                className="animate-stagger-item group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-(--border) bg-(--surface) p-4 sm:p-7 transition-[border-color,box-shadow] duration-300 hover:border-(--accent)/80 hover:shadow-lg"
+                className="animate-stagger-item group relative flex flex-col justify-between overflow-hidden rounded-lg border border-(--border) bg-(--surface) p-4 sm:p-7 transition-[border-color,box-shadow] duration-[180ms] ease-(--ease-smooth) hover:border-(--accent)/80 hover:shadow-lg"
               >
                 <div
                   aria-hidden="true"
-                  className="card-spotlight pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  className="card-spotlight pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-[180ms] group-hover:opacity-100"
                 />
                 <div className="relative z-10">
                   {/* Baris Atas Kartu: Ikon, Nama, dan Badge Kategori */}
                   <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl border border-(--border) bg-(--bg) text-(--text-primary) transition-colors duration-300 group-hover:border-(--accent)/50 group-hover:text-(--accent) shadow-sm">
+                      <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-md border border-(--border) bg-(--bg) text-(--text-primary) transition-colors duration-[180ms] group-hover:border-(--accent)/50 group-hover:text-(--accent) shadow-sm">
                         <Icon size={20} aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
@@ -282,7 +289,7 @@ export default function Contact() {
                   key={topic.title}
                   onMouseMove={handleCardMouseMove}
                   style={{ "--stagger-index": idx } as React.CSSProperties}
-                  className={`animate-stagger-item group relative flex flex-col justify-between overflow-hidden rounded-xl border bg-(--surface) p-4 sm:p-6 transition-[border-color,box-shadow] duration-300 ${
+                  className={`animate-stagger-item group relative flex flex-col justify-between overflow-hidden rounded-lg border bg-(--surface) p-4 sm:p-6 transition-[border-color,box-shadow] duration-[180ms] ease-(--ease-smooth) ${
                     isSelected
                       ? "border-(--accent) shadow-md"
                       : "border-(--border) hover:border-(--accent)/70"

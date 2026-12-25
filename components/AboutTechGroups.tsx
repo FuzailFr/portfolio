@@ -76,8 +76,8 @@ export default function AboutTechGroups({ groups }: AboutTechGroupsProps) {
         return (
         <div
           key={group.label}
-          className={`rounded-xl border bg-(--surface) p-4 sm:p-6 transition-colors duration-200 ${
-            hasMatch ? "border-(--accent)/50" : "border-(--border)"
+          className={`rounded-lg border bg-(--surface) p-4 sm:p-6 transition-colors duration-[180ms] ${
+            hasMatch ? "border-(--accent)/60" : "border-(--border)"
           }`}
         >
           <h3 className="text-sm font-bold uppercase tracking-wider text-(--text-primary)">
@@ -100,7 +100,7 @@ export default function AboutTechGroups({ groups }: AboutTechGroupsProps) {
                       setSelectedSkill((prev) => (prev === tech ? null : tech))
                     }
                     aria-pressed={isSelected}
-                    className={`rounded-md border px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs font-mono transition-all duration-200 ${
+                    className={`rounded-md border px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs font-mono transition-[background-color,border-color,color,opacity] duration-[180ms] ${
                       isSelected
                         ? "border-(--accent) bg-(--accent-muted) text-(--text-primary)"
                         : isRelated

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, FolderKanban, User, Send, Moon, Sun, Search } from "lucide-react";
 import CommandPalette from "@/components/CommandPalette";
+import { getDirectionTransitionTypes } from "@/lib/navigation";
 
 const NAV_LINKS = [
   { href: "/", label: "Home", icon: Home },
@@ -173,13 +174,17 @@ export default function Navbar() {
       </div>
 
       {/* Desktop: Floating Pill Navbar Terpusat */}
-      <div className="fixed top-4 inset-x-0 z-50 hidden md:flex justify-center px-4 pointer-events-none">
+      <div
+        style={{ viewTransitionName: "site-header" }}
+        className="fixed top-4 inset-x-0 z-50 hidden md:flex justify-center px-4 pointer-events-none"
+      >
         <nav
           aria-label="Navigasi Utama"
           className="pointer-events-auto flex items-center gap-1 rounded-full border border-(--border) bg-(--bg)/85 backdrop-blur-xl px-2.5 py-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.12)]"
         >
           <Link
             href="/"
+            transitionTypes={getDirectionTransitionTypes(pathname, "/")}
             className="rounded-full px-3 py-1.5 text-sm font-semibold tracking-tight text-(--text-primary) transition-opacity hover:opacity-80 active:scale-[0.98]"
           >
             fuzail.dev
@@ -206,6 +211,7 @@ export default function Navbar() {
                     linkRefs.current[link.href] = el;
                   }}
                   href={link.href}
+                  transitionTypes={getDirectionTransitionTypes(pathname, link.href)}
                   aria-current={isActive ? "page" : undefined}
                   className={`relative z-10 rounded-full px-3.5 py-1.5 text-sm transition-colors duration-200 active:scale-[0.97] ${
                     isActive
@@ -226,7 +232,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setCommandOpen(true)}
             aria-label="Buka Command Palette (Ctrl+K)"
-            className="inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--surface)/80 px-2.5 py-1 text-xs text-(--text-muted) transition-all duration-200 hover:border-(--text-muted) hover:text-(--text-primary) active:scale-95"
+            className="inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--surface)/80 px-2.5 py-1 text-xs text-(--text-muted) transition-[border-color,color,transform] duration-[180ms] hover:border-(--text-muted) hover:text-(--text-primary) active:scale-95"
           >
             <Search size={13} aria-hidden="true" />
             <kbd className="font-mono text-[10px] tracking-tight text-(--text-secondary)">
@@ -239,7 +245,7 @@ export default function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label="Ganti mode tampilan gelap atau terang"
-            className="relative ml-0.5 flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border text-(--text-secondary) transition-all duration-200 hover:bg-(--surface) hover:text-(--text-primary) hover:border-(--text-muted) border-(--border) active:scale-95"
+            className="relative ml-0.5 flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border text-(--text-secondary) transition-[background-color,border-color,color,transform] duration-[180ms] hover:bg-(--surface) hover:text-(--text-primary) hover:border-(--text-muted) border-(--border) active:scale-95"
           >
             <Sun size={14} className="theme-icon-sun" aria-hidden="true" />
             <Moon size={14} className="theme-icon-moon" aria-hidden="true" />
@@ -248,13 +254,17 @@ export default function Navbar() {
       </div>
 
       {/* Mobile: Top Bar Ringkas (Brand + Quick Search + Theme Toggle) */}
-      <header className="sticky top-0 z-50 border-b bg-(--bg)/95 backdrop-blur-md border-(--border-subtle) md:hidden">
+      <header
+        style={{ viewTransitionName: "site-mobile-header" }}
+        className="sticky top-0 z-50 border-b bg-(--bg)/95 backdrop-blur-md border-(--border-subtle) md:hidden"
+      >
         <nav
           aria-label="Header Mobile"
           className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4"
         >
           <Link
             href="/"
+            transitionTypes={getDirectionTransitionTypes(pathname, "/")}
             className="text-sm font-semibold tracking-tight text-(--text-primary) transition-opacity hover:opacity-80 active:scale-[0.98]"
           >
             fuzail.dev
@@ -265,7 +275,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setCommandOpen(true)}
               aria-label="Cari halaman atau proyek"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border text-(--text-secondary) border-(--border) bg-(--surface)/80 active:scale-95 transition-all hover:text-(--text-primary)"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border text-(--text-secondary) border-(--border) bg-(--surface)/80 active:scale-95 transition-[color,background-color,transform] duration-[180ms] hover:text-(--text-primary)"
             >
               <Search size={15} aria-hidden="true" />
             </button>
@@ -273,7 +283,7 @@ export default function Navbar() {
               type="button"
               onClick={toggleTheme}
               aria-label="Ganti mode tampilan gelap atau terang"
-              className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border text-(--text-secondary) border-(--border) bg-(--surface)/80 active:scale-95 transition-all hover:text-(--text-primary)"
+              className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border text-(--text-secondary) border-(--border) bg-(--surface)/80 active:scale-95 transition-[color,background-color,transform] duration-[180ms] hover:text-(--text-primary)"
             >
               <Sun size={16} className="theme-icon-sun" aria-hidden="true" />
               <Moon size={16} className="theme-icon-moon" aria-hidden="true" />
@@ -285,6 +295,7 @@ export default function Navbar() {
       {/* Mobile: Bottom Tab Bar */}
       <nav
         aria-label="Navigasi Mobile"
+        style={{ viewTransitionName: "site-mobile-nav" }}
         className="fixed bottom-0 inset-x-0 z-50 border-t border-(--border) bg-(--bg)/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(15,23,42,0.06)] md:hidden pb-[env(safe-area-inset-bottom)]"
       >
         <div className="grid grid-cols-4 h-14 max-w-md mx-auto px-2">
@@ -295,15 +306,16 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                transitionTypes={getDirectionTransitionTypes(pathname, link.href)}
                 aria-current={isActive ? "page" : undefined}
-                className={`group flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-all duration-200 active:scale-95 ${
+                className={`group flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-[color,transform] duration-[180ms] active:scale-95 ${
                   isActive
                     ? "text-(--accent) font-semibold"
                     : "text-(--text-muted) hover:text-(--text-primary)"
                 }`}
               >
                 <span
-                  className={`flex items-center justify-center rounded-full px-3.5 py-0.5 transition-all duration-200 ${
+                  className={`flex items-center justify-center rounded-full px-3.5 py-0.5 transition-colors duration-[180ms] ${
                     isActive
                       ? "bg-(--accent-muted) text-(--accent)"
                       : "group-hover:bg-(--surface)/70"

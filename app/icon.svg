@@ -1,10 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <!--
-    Favicon placeholder — ganti file ini dengan ikon/logo asli kamu.
-    Rekomendasi: gunakan favicon.ico (32×32) di folder app/ untuk kompatibilitas luas,
-    atau letakkan icon.png (512×512) di app/ untuk Next.js App Router icon generation.
-  -->
-  <rect width="32" height="32" rx="8" fill="#000000"/>
-  <text x="16" y="22" font-family="monospace" font-size="18" font-weight="700"
-        fill="#ffffff" text-anchor="middle">F</text>
+  <rect width="32" height="32" rx="6" fill="#111112"/>
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="5.25" stroke="#2e2e33" stroke-width="1.5"/>
+  <circle cx="25.5" cy="6.5" r="2" fill="#f97316"/>
+  <text x="15" y="22" font-family="monospace" font-size="18" font-weight="700"
+        fill="#f4f4f2" text-anchor="middle">F</text>
 </svg>

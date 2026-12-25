@@ -83,9 +83,13 @@ export default function Experience() {
               </h3>
             </div>
 
-            <div className="mt-6 sm:mt-8 border-l-2 border-(--border) pl-5 sm:pl-6 space-y-8 sm:space-y-10">
+            <div className="relative mt-6 sm:mt-8 border-l-2 border-(--border) pl-5 sm:pl-6 space-y-8 sm:space-y-10">
+              <span
+                aria-hidden="true"
+                className="timeline-progress-line pointer-events-none absolute -left-[2px] top-0 bottom-0 w-[2px] bg-(--accent)"
+              />
               {EXPERIENCES.map((exp, index) => (
-                <ScrollReveal key={exp.role} delayMs={index * 90}>
+                <ScrollReveal key={exp.role} delayMs={Math.min(index, 5) * 50}>
                   <div className="relative group">
                     {/* Bullet Node */}
                     <span className="absolute -left-[27px] sm:-left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-(--border) bg-(--bg) transition-colors group-hover:border-(--accent)" />
@@ -132,7 +136,7 @@ export default function Experience() {
                                 setSelectedTag((prev) => (prev === tag ? null : tag))
                               }
                               aria-pressed={isSelected}
-                              className={`group/icon rounded border px-2 py-0.5 text-xs font-mono transition-all duration-200 ${
+                              className={`group/icon rounded border px-2 py-0.5 text-xs font-mono transition-[background-color,border-color,color,opacity] duration-[180ms] ${
                                 isSelected
                                   ? "border-(--accent) bg-(--accent-muted) text-(--text-primary)"
                                   : isDimmed
@@ -161,9 +165,13 @@ export default function Experience() {
               </h3>
             </div>
 
-            <div className="mt-6 sm:mt-8 border-l-2 border-(--border) pl-5 sm:pl-6 space-y-8 sm:space-y-10">
+            <div className="relative mt-6 sm:mt-8 border-l-2 border-(--border) pl-5 sm:pl-6 space-y-8 sm:space-y-10">
+              <span
+                aria-hidden="true"
+                className="timeline-progress-line pointer-events-none absolute -left-[2px] top-0 bottom-0 w-[2px] bg-(--tone-emerald)"
+              />
               {EDUCATION.map((edu, index) => (
-                <ScrollReveal key={edu.role} delayMs={index * 90}>
+                <ScrollReveal key={edu.role} delayMs={Math.min(index, 5) * 50}>
                   <div className="relative group">
                     <span className="absolute -left-[27px] sm:-left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-(--border) bg-(--bg) transition-colors group-hover:border-(--tone-emerald)" />
 
@@ -196,7 +204,7 @@ export default function Experience() {
                                 setSelectedTag((prev) => (prev === tag ? null : tag))
                               }
                               aria-pressed={isSelected}
-                              className={`group/icon rounded border px-2 py-0.5 text-xs font-mono transition-all duration-200 ${
+                              className={`group/icon rounded border px-2 py-0.5 text-xs font-mono transition-[background-color,border-color,color,opacity] duration-[180ms] ${
                                 isSelected
                                   ? "border-(--tone-emerald) bg-(--surface) text-(--text-primary)"
                                   : isDimmed

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ProjectsFilter from "@/components/ProjectsFilter";
+import PageTransition from "@/components/PageTransition";
 import { FEATURED_PROJECTS } from "@/data/featured-projects";
 import {
   getGithubRepositories,
@@ -31,7 +32,8 @@ export default async function ProjectsPage() {
   const enrichedFeatured = enrichFeaturedProjects(FEATURED_PROJECTS, allRepos);
 
   return (
-    <div className="py-8 sm:py-16 md:pt-28 md:pb-16">
+    <PageTransition>
+      <div className="py-8 sm:py-16 md:pt-28 md:pb-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Header dengan Ringkasan Statistik Nyata */}
         <div className="border-b border-(--border-subtle) pb-8">
@@ -66,6 +68,7 @@ export default async function ProjectsPage() {
           otherRepos={otherRepos}
         />
       </div>
-    </div>
+      </div>
+    </PageTransition>
   );
 }

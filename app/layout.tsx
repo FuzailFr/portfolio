@@ -24,8 +24,8 @@ const SITE_URL =
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f4f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1115" },
+    { media: "(prefers-color-scheme: light)", color: "#efefec" },
+    { media: "(prefers-color-scheme: dark)", color: "#111112" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -133,6 +133,9 @@ export default function RootLayout({
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
         />
+        <noscript>
+          <style>{`.scroll-reveal,.lang-bar-fill{opacity:1!important;transform:none!important;}`}</style>
+        </noscript>
       </head>
       <body className="antialiased flex flex-col min-h-screen">
         <a
