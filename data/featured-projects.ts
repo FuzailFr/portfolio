@@ -15,6 +15,22 @@ export interface FeaturedProject {
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
+    slug: "photobox-online",
+    repoName: "photobox-online",
+    title: "Photobox Online",
+    role: "Creator & Frontend Developer",
+    summary:
+      "Studio photobox 4-cut online dengan filter wajah AR, preset TikTok/iPhone, frame kustom, dan dukungan PWA.",
+    highlights: [
+      "Filter wajah AR real-time dengan preset tampilan bergaya TikTok dan iPhone",
+      "Kustomisasi frame 4-cut serta dukungan Progressive Web App (PWA) langsung di browser",
+    ],
+    tech: ["JavaScript", "HTML", "CSS", "Responsive UI"],
+    demoUrl: "https://photobox-online.pages.dev/",
+    sourceUrl: "https://github.com/FuzailFr/photobox-online",
+    screenshot: undefined,
+  },
+  {
     slug: "antigravity-essentials",
     repoName: "antigravity-essentials",
     title: "Antigravity Essentials",

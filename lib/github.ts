@@ -33,6 +33,7 @@ const FALLBACK_PROFILE: GithubProfile = {
 
 // Known repositories to prioritize if present in the live API response.
 const PRIORITY_REPOS = [
+  "photobox-online",
   "antigravity-essentials",
   "ZailTrack",
   "Rouve-Co.",
@@ -41,6 +42,17 @@ const PRIORITY_REPOS = [
 
 // Static fallback used only when the GitHub API is unavailable.
 const FALLBACK_REPOSITORIES: GithubRepository[] = [
+  {
+    id: -4,
+    name: "photobox-online",
+    description: "Cute online 4-cut photobox studio with AR face filters, TikTok/iPhone presets, custom frames & PWA support.",
+    html_url: `https://github.com/${GITHUB_USERNAME}/photobox-online`,
+    homepage: "https://photobox-online.pages.dev/",
+    language: "JavaScript",
+    topics: ["javascript", "pwa", "ar"],
+    stargazers_count: 0,
+    updated_at: "2026-12-25T18:19:00Z",
+  },
   {
     id: 1465579860,
     name: "antigravity-essentials",

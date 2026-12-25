@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, ViewTransition } from "react";
 import Image from "next/image";
-import { ExternalLink, Terminal, Github, Sparkles, Activity, Layers, Trash2, Star, ChevronDown } from "lucide-react";
+import { ExternalLink, Terminal, Github, Sparkles, Activity, Layers, Trash2, Star, ChevronDown, Camera } from "lucide-react";
 import TechIcon from "@/components/TechIcon";
 import type { FeaturedProject } from "@/data/featured-projects";
 
@@ -16,6 +16,7 @@ export default function FeaturedProjectCard({
   priority = false,
 }: FeaturedProjectCardProps) {
   const cardRef = useRef<HTMLElement>(null);
+  const rafRef = useRef<number>(0);
   const [imageError, setImageError] = useState(false);
   const [highlightsExpanded, setHighlightsExpanded] = useState(false);
   const showImage = Boolean(project.screenshot) && !imageError;
@@ -30,14 +31,79 @@ export default function FeaturedProjectCard({
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const el = cardRef.current;
     if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    rafRef.current = window.requestAnimationFrame(() => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${clientX - rect.left}px`);
+      el.style.setProperty("--my", `${clientY - rect.top}px`);
+    });
   };
 
   // Render preview mockup antarmuka yang representatif, bersih, dan tanpa data palsu
   const renderThemedMockup = () => {
     switch (project.slug) {
+      case "photobox-online":
+        return (
+          <div className="flex h-full w-full flex-col justify-between p-3.5 sm:p-5 bg-(--bg-secondary)/80 font-mono text-xs select-none overflow-hidden min-w-0">
+            {/* Top Bar: URL + Badge */}
+            <div className="flex items-center justify-between gap-2 border-b border-(--border-subtle) pb-2">
+              <div className="flex items-center gap-1.5 min-w-0 flex-1 overflow-hidden">
+                <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0 rounded-full bg-red-500/80" />
+                <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0 rounded-full bg-amber-500/80" />
+                <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0 rounded-full bg-emerald-500/80" />
+                <span className="ml-1 text-[10px] sm:text-[11px] text-(--text-muted) truncate">
+                  photobox-online.pages.dev
+                </span>
+              </div>
+              <span className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded bg-emerald-500/10 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold text-(--tone-emerald) border border-emerald-500/25">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                LIVE APP
+              </span>
+            </div>
+
+            {/* 4-Cut Photobox Studio Mockup */}
+            <div className="py-2 flex flex-col justify-center min-w-0">
+              <div className="rounded-md border border-(--border) bg-(--surface) p-2.5 sm:p-3 shadow-inner min-w-0">
+                <div className="flex items-center justify-between min-w-0 gap-2">
+                  <span className="font-sans font-bold text-xs sm:text-sm text-(--text-primary) truncate">
+                    4-Cut AR Studio
+                  </span>
+                  <span className="text-[9px] sm:text-[10px] text-(--accent) bg-(--accent-muted) px-1.5 sm:px-2 py-0.5 rounded font-mono shrink-0">
+                    PWA Ready
+                  </span>
+                </div>
+                <div className="mt-2 grid grid-cols-4 gap-1.5 text-[9px] sm:text-[10px] text-(--text-secondary)">
+                  <div className="rounded bg-(--bg) border border-(--border-subtle) p-1 text-center truncate">
+                    Cut 1
+                  </div>
+                  <div className="rounded bg-(--bg) border border-(--border-subtle) p-1 text-center truncate">
+                    Cut 2
+                  </div>
+                  <div className="rounded bg-(--bg) border border-(--border-subtle) p-1 text-center truncate">
+                    Cut 3
+                  </div>
+                  <div className="rounded bg-(--bg) border border-(--border-subtle) p-1 text-center truncate">
+                    Cut 4
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="flex items-center justify-between border-t border-(--border-subtle) pt-2 text-[10px] sm:text-[11px] text-(--text-muted) min-w-0">
+              <span className="flex items-center gap-1 text-(--text-secondary) truncate min-w-0">
+                <Camera size={11} className="text-(--accent) shrink-0" />
+                <span className="truncate">AR Face Filters &amp; Frames</span>
+              </span>
+              <span className="text-(--accent) flex items-center gap-1 shrink-0 ml-2">
+                Live App <ExternalLink size={10} />
+              </span>
+            </div>
+          </div>
+        );
+
       case "antigravity-essentials":
         return (
           <div className="flex h-full w-full flex-col justify-between p-3.5 sm:p-5 bg-(--bg-secondary)/90 font-mono text-xs select-none overflow-hidden min-w-0">
@@ -313,9 +379,15 @@ export default function FeaturedProjectCard({
                 {project.role}
               </span>
             )}
-            <h3 className="text-xl font-bold tracking-tight text-(--text-primary) transition-colors duration-200 group-hover:text-(--accent)">
-              {project.title}
-            </h3>
+            <ViewTransition
+              name={`project-title-${project.slug}`}
+              share="project-title"
+              default="none"
+            >
+              <h3 className="text-xl font-bold tracking-tight text-(--text-primary) transition-colors duration-[180ms] group-hover:text-(--accent)">
+                {project.title}
+              </h3>
+            </ViewTransition>
           </div>
           {typeof project.stars === "number" && project.stars > 0 && (
             <span
@@ -386,13 +458,13 @@ export default function FeaturedProjectCard({
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/btn flex-1 sm:flex-initial justify-center min-h-[40px] sm:min-h-[38px] rounded-lg border border-(--text-primary) bg-(--text-primary) px-3.5 sm:px-4 py-2 text-xs font-medium text-(--bg) transition-all duration-200 hover:opacity-90 hover:shadow-md active:scale-[0.97] inline-flex items-center gap-1.5 shadow-sm"
+                className="group/btn flex-1 sm:flex-initial justify-center min-h-[40px] sm:min-h-[38px] rounded-lg border border-(--text-primary) bg-(--text-primary) px-3.5 sm:px-4 py-2 text-xs font-medium text-(--bg) transition-[background-color,border-color,opacity,transform] duration-[180ms] hover:opacity-90 active:scale-[0.97] inline-flex items-center gap-1.5 shadow-sm"
               >
                 <span>Live Demo</span>
                 <ExternalLink
                   size={12}
                   aria-hidden="true"
-                  className="transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                  className="transition-transform duration-[180ms] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
                 />
               </a>
               {project.sourceUrl && (
@@ -400,7 +472,7 @@ export default function FeaturedProjectCard({
                   href={project.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial justify-center min-h-[40px] sm:min-h-[38px] rounded-lg border border-(--border) px-3.5 sm:px-4 py-2 text-xs font-medium text-(--text-primary) transition-all duration-200 hover:border-(--accent) hover:bg-(--bg-secondary) bg-(--bg) active:scale-[0.97] inline-flex items-center gap-1.5"
+                  className="flex-1 sm:flex-initial justify-center min-h-[40px] sm:min-h-[38px] rounded-lg border border-(--border) px-3.5 sm:px-4 py-2 text-xs font-medium text-(--text-primary) transition-[background-color,border-color,color,transform] duration-[180ms] hover:border-(--accent) hover:bg-(--bg-secondary) bg-(--bg) active:scale-[0.97] inline-flex items-center gap-1.5"
                 >
                   Source Code
                 </a>
@@ -413,7 +485,7 @@ export default function FeaturedProjectCard({
                   href={project.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/btn w-full sm:w-auto justify-center min-h-[40px] sm:min-h-[38px] rounded-lg border border-(--text-primary) bg-(--text-primary) px-4 py-2 text-xs font-medium text-(--bg) transition-all duration-200 hover:opacity-90 hover:shadow-md active:scale-[0.97] inline-flex items-center gap-1.5 shadow-sm"
+                  className="group/btn w-full sm:w-auto justify-center min-h-[40px] sm:min-h-[38px] rounded-lg border border-(--text-primary) bg-(--text-primary) px-4 py-2 text-xs font-medium text-(--bg) transition-[background-color,border-color,opacity,transform] duration-[180ms] hover:opacity-90 active:scale-[0.97] inline-flex items-center gap-1.5 shadow-sm"
                 >
                   <Github size={13} aria-hidden="true" />
                   <span>Lihat di GitHub</span>
